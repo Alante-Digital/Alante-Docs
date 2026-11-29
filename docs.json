@@ -197,7 +197,8 @@
       {
         "group": "API e integraciones",
         "pages": [
-          "api-facturacion-electronica"
+          "api-facturacion-electronica",
+          "api-soporte-tickets"
         ]
       }
     ]

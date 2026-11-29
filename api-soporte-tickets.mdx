@@ -1,0 +1,307 @@
+---
+title: "API Tickets de Soporte"
+description: "API REST con API Key para listar, responder, asignar y cerrar tickets existentes (bots e integradores)"
+icon: "headset"
+---
+
+<Info>
+  Esta página es para **bots e integradores** (por ejemplo Grok) que operan tickets **ya creados** vía API Key. Para usar Soporte desde la interfaz, ve a [Tickets](/soporte/tickets).
+</Info>
+
+## Descripción general
+
+La **API externa de tickets de soporte** permite gestionar la cola de tickets de una organización sin abrir el navegador: listar, leer el hilo, responder (público o nota interna), cambiar estado, asignar agentes y etiquetar.
+
+Usa la misma **API Key** de **Configuración → Integraciones** (`alante_…`) que la [API de facturación electrónica](/api-facturacion-electronica). No requiere OAuth ni flujo en el browser después de generar la clave.
+
+<Warning>
+  Esta API **no crea** tickets nuevos. Solo opera tickets existentes. Crear tickets sigue siendo desde la UI, email, WhatsApp u otros canales.
+</Warning>
+
+---
+
+## Requisitos previos
+
+1. **Usuario del bot** en la organización, con permisos:
+   - `Ver tickets` (`support.tickets.view`)
+   - `Editar tickets` (`support.tickets.edit`) — para estado, campos y tags
+   - `Asignar tickets` (`support.tickets.assign`) — para asignar / `me`
+2. Ese usuario registrado como **agente activo** en Soporte (necesario para `agent_id: "me"` y el filtro `assignee=me`). Ver [Agentes y clientes](/soporte/agentes-y-clientes).
+3. **API Key** creada **mientras estás logueado con ese usuario** en Configuración → Integraciones. El actor de comentarios y auditoría es quien crea la clave.
+
+<Tip>
+  Si un administrador crea la key con su propia sesión, el bot actuará como ese administrador, no como el usuario del bot.
+</Tip>
+
+---
+
+## Autenticación
+
+La API Key identifica la **organización**. El **actor** (autor de comentarios, `assignee=me`) es el usuario que creó la key.
+
+### Obtener una API Key
+
+1. Inicia sesión con el usuario del bot.
+2. Ve a **Configuración** → **Integraciones**.
+3. Crea una nueva API Key.
+4. Copia la clave (**solo se muestra una vez**).
+
+### Formato
+
+**Opción 1: Header (recomendado)**
+
+```http
+X-API-Key: alante_xxxxxxxxxxxxx
+```
+
+**Opción 2: Parámetro en URL**
+
+```http
+?api_key=alante_xxxxxxxxxxxxx
+```
+
+**Opción 3: Bearer**
+
+```http
+Authorization: Bearer alante_xxxxxxxxxxxxx
+```
+
+---
+
+## Base URL
+
+| Ambiente   | URL base |
+|-----------|----------|
+| Producción | `https://alante.digital/api/external/support` |
+
+Las rutas de esta documentación son relativas a esa base (por ejemplo: `GET https://alante.digital/api/external/support/tickets`).
+
+---
+
+## Formato de respuesta
+
+Colecciones:
+
+```json
+{ "data": [ { } ], "next_cursor": null }
+```
+
+Errores:
+
+```json
+{ "error": { "code": "unauthorized", "message": "…" } }
+```
+
+Códigos habituales: `unauthorized` (401), `forbidden` (403), `not_found` (404), `validation_error` (400).
+
+Los identificadores públicos son **UUID**. El número humano del ticket es `number` (p. ej. `TKT-00123`). En las rutas, `{id}` acepta UUID o número de ticket.
+
+### Idempotencia
+
+Las mutaciones aceptan el header opcional `Idempotency-Key` para reintentos seguros (mismo comportamiento que la API fiscal).
+
+---
+
+## Endpoints
+
+| Método | Path | Permiso | Descripción |
+|--------|------|---------|-------------|
+| GET | `/tickets` | Ver | Listar / filtrar |
+| GET | `/tickets/summary` | Ver | Conteos para tablero |
+| GET | `/tickets/{id}` | Ver | Detalle (sin hilo de comentarios) |
+| GET | `/tickets/{id}/comments` | Ver | Hilo de conversación |
+| POST | `/tickets/{id}/comments` | Ver | Respuesta o nota interna |
+| PATCH | `/tickets/{id}` | Editar | Asunto, prioridad, tipo |
+| POST | `/tickets/{id}/status` | Editar | Cambiar estado (incl. cerrar) |
+| POST | `/tickets/{id}/assign` | Asignar | Asignar / desasignar |
+| POST | `/tickets/{id}/tags` | Editar | Adjuntar etiqueta |
+| DELETE | `/tickets/{id}/tags/{tagId}` | Editar | Quitar etiqueta |
+| GET | `/agents` | Ver | Agentes asignables |
+| GET | `/ticket-tags` | Ver | Etiquetas |
+
+---
+
+### Listar tickets
+
+**Método y ruta:** `GET /tickets`
+
+**Query:**
+
+| Parámetro | Descripción |
+|-----------|-------------|
+| `status` | Uno o varios separados por coma: `new`, `open`, `pending`, `on_hold`, `resolved`, `closed`, `cancelled` |
+| `priority` | `low`, `medium`, `high`, `critical` |
+| `type` | Tipo del ticket |
+| `channel` | Canal (p. ej. `email`, `whatsapp`) |
+| `assignee` | `me`, `unassigned` o UUID del agente |
+| `customer` | UUID del cliente de soporte |
+| `awaiting_reply` | `true` si el cliente escribió último |
+| `q` | Búsqueda de texto |
+| `date_from` / `date_to` | Rango de creación |
+| `updated_from` / `updated_to` | Rango de actualización |
+| `limit` | 1–100 (por defecto 20) |
+| `cursor` | Cursor de paginación |
+
+**Ejemplo:**
+
+```http
+GET /api/external/support/tickets?status=open,pending&awaiting_reply=true&limit=20
+X-API-Key: alante_xxxxxxxxxxxxx
+Accept: application/json
+```
+
+Ítem de lista (campos principales):
+
+```json
+{
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "number": "TKT-00123",
+  "subject": "No puedo entrar al panel",
+  "status": "open",
+  "priority": "high",
+  "type": "incident",
+  "channel": "email",
+  "awaiting_agent_reply": true,
+  "customer": { "id": "…", "name": "Acme SRL", "email": "ops@acme.example" },
+  "assignee": { "id": "…", "name": "Bot Soporte", "user_id": "…" },
+  "tags": [{ "id": "…", "name": "login", "color": "#…" }],
+  "created_at": "2026-11-29T20:00:00+00:00",
+  "updated_at": "2026-11-29T21:10:00+00:00"
+}
+```
+
+---
+
+### Resumen
+
+**Método y ruta:** `GET /tickets/summary`
+
+Devuelve conteos enteros útiles para un bot (activos, sin asignar, asignados a mí, esperando respuesta, etc.).
+
+---
+
+### Detalle
+
+**Método y ruta:** `GET /tickets/{id}`
+
+Incluye descripción, cliente, asignado, SLA, watchers y contexto. **No** incluye el array de comentarios: pídelos en el endpoint de comentarios.
+
+---
+
+### Comentarios (hilo)
+
+**Método y ruta:** `GET /tickets/{id}/comments`
+
+**Query:** `visibility=all|public|internal`, `limit` (1–100).
+
+---
+
+### Responder o nota interna
+
+**Método y ruta:** `POST /tickets/{id}/comments`
+
+```http
+POST /api/external/support/tickets/3fa85f64-5717-4562-b3fc-2c963f66afa6/comments
+Content-Type: application/json
+X-API-Key: alante_xxxxxxxxxxxxx
+Idempotency-Key: bot-reply-ticket-123
+
+{
+  "body": "Hola, ya estamos revisando tu caso.",
+  "is_internal": false
+}
+```
+
+- `is_internal: false` — respuesta visible para el cliente (y puede disparar notificaciones / WhatsApp según el ticket).
+- `is_internal: true` — nota solo para el equipo.
+
+El autor del comentario es el usuario que creó la API Key.
+
+---
+
+### Cambiar estado
+
+**Método y ruta:** `POST /tickets/{id}/status`
+
+```json
+{ "status": "resolved" }
+```
+
+Valores: `new`, `open`, `pending`, `on_hold`, `resolved`, `closed`, `cancelled`.
+
+```http
+POST /api/external/support/tickets/TKT-00123/status
+Content-Type: application/json
+X-API-Key: alante_xxxxxxxxxxxxx
+
+{ "status": "closed" }
+```
+
+---
+
+### Asignar
+
+**Método y ruta:** `POST /tickets/{id}/assign`
+
+```json
+{ "agent_id": "me" }
+```
+
+- UUID del agente — asignar a ese agente  
+- `"me"` — el agente del usuario actor (debe existir y estar activo)  
+- `null` — desasignar  
+
+---
+
+### Actualizar campos
+
+**Método y ruta:** `PATCH /tickets/{id}`
+
+Cuerpo parcial: `subject`, `priority`, `type`.
+
+---
+
+### Etiquetas y catálogos
+
+- `POST /tickets/{id}/tags` con `{ "tag_id": "…" }`
+- `DELETE /tickets/{id}/tags/{tagId}`
+- `GET /agents` — agentes asignables
+- `GET /ticket-tags` — etiquetas de la organización
+
+---
+
+## Flujo típico de un bot
+
+```mermaid
+flowchart TD
+  A[GET /tickets?awaiting_reply=true] --> B[GET /tickets/id/comments]
+  B --> C[POST comentarios respuesta]
+  C --> D[POST status o assign]
+```
+
+1. Listar tickets que esperan respuesta del agente.
+2. Leer el hilo.
+3. Publicar respuesta o nota interna.
+4. Asignarse el ticket (`me`) y/o cambiar estado a `pending`, `resolved` o `closed`.
+
+---
+
+## Fuera de alcance
+
+No están disponibles por API Key (usa la UI de Soporte u otras integraciones internas):
+
+- Crear tickets (`POST /tickets`)
+- Fusionar / dividir
+- Escalar
+- Envío de plantillas WhatsApp / cartas
+- Vincular oportunidades CRM
+- Webhooks
+
+---
+
+## Relacionado
+
+- [Tickets](/soporte/tickets) — uso en la interfaz
+- [Agentes y clientes](/soporte/agentes-y-clientes)
+- [Configuración](/introduccion/configuracion) — Integraciones y API Keys
+- [API Facturación Electrónica](/api-facturacion-electronica) — misma familia de API Keys
