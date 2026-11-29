@@ -1,16 +1,16 @@
 ---
 title: "API Tickets de Soporte"
-description: "API REST con API Key para listar, responder, asignar y cerrar tickets existentes (bots e integradores)"
+description: "API REST con API Key para listar, responder, asignar y cerrar tickets existentes desde sistemas externos"
 icon: "headset"
 ---
 
 <Info>
-  Esta página es para **bots e integradores** (por ejemplo Grok) que operan tickets **ya creados** vía API Key. Para usar Soporte desde la interfaz, ve a [Tickets](/soporte/tickets).
+  Esta página es para **integradores** que operan tickets **ya creados** vía API Key desde otro sistema. Para usar Soporte desde la interfaz, ve a [Tickets](/soporte/tickets).
 </Info>
 
 ## Descripción general
 
-La **API externa de tickets de soporte** permite gestionar la cola de tickets de una organización sin abrir el navegador: listar, leer el hilo, responder (público o nota interna), cambiar estado, asignar agentes y etiquetar.
+La **API externa de tickets de soporte** permite gestionar la cola de tickets de una organización desde un ERP, un portal propio u otra aplicación: listar, leer el hilo, responder (público o nota interna), cambiar estado, asignar agentes y etiquetar.
 
 Usa la misma **API Key** de **Configuración → Integraciones** (`alante_…`) que la [API de facturación electrónica](/api-facturacion-electronica). No requiere OAuth ni flujo en el browser después de generar la clave.
 
@@ -22,15 +22,15 @@ Usa la misma **API Key** de **Configuración → Integraciones** (`alante_…`) 
 
 ## Requisitos previos
 
-1. **Usuario del bot** en la organización, con permisos:
+1. Un **usuario de integración** en la organización (cuenta de servicio o de la persona responsable de la integración), con permisos:
    - `Ver tickets` (`support.tickets.view`)
    - `Editar tickets` (`support.tickets.edit`) — para estado, campos y tags
    - `Asignar tickets` (`support.tickets.assign`) — para asignar / `me`
-2. Ese usuario registrado como **agente activo** en Soporte (necesario para `agent_id: "me"` y el filtro `assignee=me`). Ver [Agentes y clientes](/soporte/agentes-y-clientes).
+2. Ese usuario registrado como **agente activo** en Soporte si vas a usar `agent_id: "me"` o el filtro `assignee=me`. Ver [Agentes y clientes](/soporte/agentes-y-clientes).
 3. **API Key** creada **mientras estás logueado con ese usuario** en Configuración → Integraciones. El actor de comentarios y auditoría es quien crea la clave.
 
 <Tip>
-  Si un administrador crea la key con su propia sesión, el bot actuará como ese administrador, no como el usuario del bot.
+  Si un administrador crea la key con su propia sesión, las acciones de la API quedarán atribuidas a ese administrador, no al usuario de integración previsto.
 </Tip>
 
 ---
@@ -41,7 +41,7 @@ La API Key identifica la **organización**. El **actor** (autor de comentarios, 
 
 ### Obtener una API Key
 
-1. Inicia sesión con el usuario del bot.
+1. Inicia sesión con el usuario de integración.
 2. Ve a **Configuración** → **Integraciones**.
 3. Crea una nueva API Key.
 4. Copia la clave (**solo se muestra una vez**).
@@ -163,7 +163,7 @@ Accept: application/json
   "channel": "email",
   "awaiting_agent_reply": true,
   "customer": { "id": "…", "name": "Acme SRL", "email": "ops@acme.example" },
-  "assignee": { "id": "…", "name": "Bot Soporte", "user_id": "…" },
+  "assignee": { "id": "…", "name": "Agente Soporte", "user_id": "…" },
   "tags": [{ "id": "…", "name": "login", "color": "#…" }],
   "created_at": "2026-11-29T20:00:00+00:00",
   "updated_at": "2026-11-29T21:10:00+00:00"
@@ -176,7 +176,7 @@ Accept: application/json
 
 **Método y ruta:** `GET /tickets/summary`
 
-Devuelve conteos enteros útiles para un bot (activos, sin asignar, asignados a mí, esperando respuesta, etc.).
+Devuelve conteos enteros útiles para un tablero o sincronización (activos, sin asignar, asignados a mí, esperando respuesta, etc.).
 
 ---
 
@@ -204,7 +204,7 @@ Incluye descripción, cliente, asignado, SLA, watchers y contexto. **No** incluy
 POST /api/external/support/tickets/3fa85f64-5717-4562-b3fc-2c963f66afa6/comments
 Content-Type: application/json
 X-API-Key: alante_xxxxxxxxxxxxx
-Idempotency-Key: bot-reply-ticket-123
+Idempotency-Key: integracion-reply-ticket-123
 
 {
   "body": "Hola, ya estamos revisando tu caso.",
@@ -270,7 +270,7 @@ Cuerpo parcial: `subject`, `priority`, `type`.
 
 ---
 
-## Flujo típico de un bot
+## Flujo típico de integración
 
 ```mermaid
 flowchart TD
@@ -282,7 +282,7 @@ flowchart TD
 1. Listar tickets que esperan respuesta del agente.
 2. Leer el hilo.
 3. Publicar respuesta o nota interna.
-4. Asignarse el ticket (`me`) y/o cambiar estado a `pending`, `resolved` o `closed`.
+4. Asignar el ticket (`me` u otro agente) y/o cambiar estado a `pending`, `resolved` o `closed`.
 
 ---
 
