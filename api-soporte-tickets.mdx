@@ -24,8 +24,9 @@ Usa la misma **API Key** de **Configuración → Integraciones** (`alante_…`) 
 
 1. Un **usuario de integración** en la organización (cuenta de servicio o de la persona responsable de la integración), con permisos:
    - `Ver tickets` (`support.tickets.view`)
-   - `Editar tickets` (`support.tickets.edit`) — para estado, campos y tags
+   - `Editar tickets` (`support.tickets.edit`) — para estado, campos, tags, tareas y plantillas WhatsApp
    - `Asignar tickets` (`support.tickets.assign`) — para asignar / `me`
+   - `Escalar tickets` (`support.tickets.escalate`) — opcional, solo si el bot va a escalar
 2. Ese usuario registrado como **agente activo** en Soporte si vas a usar `agent_id: "me"` o el filtro `assignee=me`. Ver [Agentes y clientes](/soporte/agentes-y-clientes).
 3. **API Key** creada **mientras estás logueado con ese usuario** en Configuración → Integraciones. El actor de comentarios y auditoría es quien crea la clave.
 
@@ -118,6 +119,28 @@ Las mutaciones aceptan el header opcional `Idempotency-Key` para reintentos segu
 | DELETE | `/tickets/{id}/tags/{tagId}` | Editar | Quitar etiqueta |
 | GET | `/agents` | Ver | Agentes asignables |
 | GET | `/ticket-tags` | Ver | Etiquetas |
+| GET | `/tickets/kb-suggestions` | Ver | Sugerencias de base de conocimiento |
+| GET | `/knowledge-base` | Ver | Listar / buscar artículos |
+| GET | `/knowledge-base/{id}` | Ver | Artículo |
+| GET | `/tickets/{id}/watchers/me` | Ver | ¿Estoy siguiendo el ticket? |
+| POST | `/tickets/{id}/watch` | Ver | Seguir ticket |
+| POST | `/tickets/{id}/unwatch` | Ver | Dejar de seguir |
+| GET | `/tickets/{id}/attachments` | Ver | Listar adjuntos |
+| GET | `/tickets/{id}/attachments/{attachmentId}/download` | Ver | Descargar adjunto |
+| POST | `/tickets/{id}/attachments` | Ver | Subir adjunto (`file`) |
+| DELETE | `/tickets/{id}/attachments/{attachmentId}` | Ver | Eliminar adjunto |
+| GET | `/tickets/{id}/tasks` | Ver | Tareas del ticket |
+| POST | `/tickets/{id}/tasks` | Editar | Crear tarea |
+| PATCH | `/tickets/{id}/tasks/{taskId}` | Editar | Actualizar tarea |
+| POST | `/tickets/{id}/tasks/{taskId}/complete` | Editar | Completar tarea |
+| POST | `/tickets/{id}/tasks/{taskId}/cancel` | Editar | Cancelar tarea |
+| DELETE | `/tickets/{id}/tasks/{taskId}` | Editar | Eliminar tarea |
+| GET | `/tickets/{id}/whatsapp/templates` | Editar | Plantillas WhatsApp |
+| POST | `/tickets/{id}/whatsapp/templates` | Editar | Enviar plantilla |
+| POST | `/tickets/{id}/escalate` | Escalar | Escalar ticket |
+| GET | `/webhooks` | Ver | Listar endpoints de webhook |
+| POST | `/webhooks` | Editar | Registrar endpoint (secret solo una vez) |
+| DELETE | `/webhooks/{id}` | Editar | Eliminar endpoint |
 
 ---
 
@@ -270,6 +293,117 @@ Cuerpo parcial: `subject`, `priority`, `type`.
 
 ---
 
+### Watch
+
+```http
+POST /api/external/support/tickets/{id}/watch
+X-API-Key: alante_xxxxxxxxxxxxx
+```
+
+`POST …/unwatch` para dejar de seguir. `GET …/watchers/me` → `{ "watching": true|false }`.
+
+---
+
+### Adjuntos
+
+- `GET /tickets/{id}/attachments`
+- `POST /tickets/{id}/attachments` — `multipart/form-data`, campo `file`
+- `GET /tickets/{id}/attachments/{attachmentId}/download`
+- `DELETE /tickets/{id}/attachments/{attachmentId}`
+
+---
+
+### Base de conocimiento
+
+- `GET /knowledge-base?q=…` — artículos publicados
+- `GET /knowledge-base/{id}`
+- `GET /tickets/kb-suggestions?ticket_id=…` — sugerencias para un ticket
+
+---
+
+### Tareas del ticket
+
+```http
+POST /api/external/support/tickets/{id}/tasks
+Content-Type: application/json
+X-API-Key: alante_xxxxxxxxxxxxx
+
+{
+  "type": "task",
+  "subject": "Llamar al cliente",
+  "description": "Confirmar acceso",
+  "assignee_id": "me"
+}
+```
+
+`type`: `call`, `email`, `meeting`, `demo`, `task`, `note`. `assignee_id`: UUID de agente o usuario, `"me"`, o omitido.
+
+También: `GET …/tasks`, `PATCH …/tasks/{taskId}`, `POST …/complete`, `POST …/cancel`, `DELETE …/tasks/{taskId}`.
+
+---
+
+### Plantillas WhatsApp
+
+- `GET /tickets/{id}/whatsapp/templates` — lista (vacía si el ticket no es WhatsApp)
+- `POST /tickets/{id}/whatsapp/templates` con `{ "template_id": 12, "body_parameters": ["…"] }`
+
+---
+
+### Escalar
+
+```json
+{ "agent_id": "<uuid del agente>", "reason": "Necesita supervisor", "increase_priority": true }
+```
+
+Requiere permiso `support.tickets.escalate` en el usuario de la API Key.
+
+---
+
+### Webhooks
+
+Registra una URL para recibir eventos de tickets **sin OAuth**. Misma firma y payload que la API de plataforma.
+
+**Registrar**
+
+```http
+POST /api/external/support/webhooks
+Content-Type: application/json
+X-API-Key: alante_xxxxxxxxxxxxx
+
+{
+  "url": "https://tu-sistema.example/webhooks/alante-soporte",
+  "events": ["support.ticket.created", "support.ticket.comment.created"]
+}
+```
+
+La respuesta `201` incluye `secret` **una sola vez**. El listado (`GET /webhooks`) no lo vuelve a mostrar. URL duplicada para la misma API Key → `409`. HTTPS obligatorio fuera de local/testing. Si omites `events` (o lo dejas vacío), recibes todos.
+
+**Eventos**
+
+| `type` | Cuándo |
+|--------|--------|
+| `support.ticket.created` | Ticket creado |
+| `support.ticket.updated` | Cambios de estado, prioridad, assignee, título o tags |
+| `support.ticket.assigned` | Asignación |
+| `support.ticket.comment.created` | Comentario (público o interno) |
+| `support.ticket.sla.violated` | Violación de SLA |
+| `support.ticket.whatsapp.window_expiring` | Ventana WhatsApp a ~4 h de cerrar |
+
+**Verificar firma** sobre el **body crudo** (JSON tal cual llega):
+
+```
+X-Alante-Signature: sha256=<hex HMAC-SHA256(body, secret)>
+X-Alante-Event: support.ticket.created
+X-Alante-Delivery: <uuid del evento>
+Content-Type: application/json
+```
+
+Comparar con `hash_equals`. Un `410 Gone` desactiva ese endpoint.
+
+Como respaldo opcional, puedes seguir haciendo poll cada ~30 min con `GET /tickets/summary` y `GET /tickets`.
+
+---
+
 ## Flujo típico de integración
 
 ```mermaid
@@ -292,10 +426,8 @@ No están disponibles por API Key (usa la UI de Soporte u otras integraciones in
 
 - Crear tickets (`POST /tickets`)
 - Fusionar / dividir
-- Escalar
-- Envío de plantillas WhatsApp / cartas
+- Cartas / letter
 - Vincular oportunidades CRM
-- Webhooks
 
 ---
 
