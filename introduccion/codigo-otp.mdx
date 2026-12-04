@@ -1,0 +1,83 @@
+---
+title: Código OTP
+description: 'Qué es el código OTP, cómo se genera y en qué operaciones del POS y Restaurantes se usa'
+icon: 'shield-keyhole'
+---
+
+El **código OTP** (One-Time Password) es un número de **6 dígitos** que un supervisor genera en Alante Digital para **autorizar una acción sensible** cuando el cajero o el mesero no tienen el permiso directo.
+
+Sirve para que alguien con autoridad apruebe en el momento, sin compartir su usuario ni su contraseña, y dejando registro de quién autorizó.
+
+## Cómo funciona
+
+1. El cajero (o mesero) inicia una operación que requiere autorización.
+2. Un supervisor con el permiso adecuado abre **Código OTP** en el menú de su usuario (arriba a la derecha).
+3. Genera el código y se lo comunica al cajero (en persona, por chat o teléfono).
+4. El cajero lo escribe en la pantalla de la operación y confirma.
+5. El código se **consume**: no se puede volver a usar.
+
+| Regla | Detalle |
+| --- | --- |
+| **Formato** | 6 dígitos numéricos |
+| **Vigencia** | **5 minutos** desde que se genera |
+| **Uso** | **Un solo uso**; al validarse queda invalidado |
+| **Quién puede autorizar** | Quien genera el código debe tener el **permiso** de esa operación en la organización |
+
+<Info>
+  Cualquier usuario autenticado puede abrir **Código OTP** y generar un código. Lo que importa es que ese usuario tenga el permiso de la acción que se está autorizando (cortesía, desembolso, cancelar pedido, etc.). Si no lo tiene, el código se rechaza.
+</Info>
+
+## Dónde se genera
+
+En el menú de tu usuario (avatar / nombre, arriba a la derecha) entra a **Código OTP**.
+
+Ahí pulsas **Generar código**, ves los 6 dígitos y hasta qué hora son válidos. Compártelos solo con quien está haciendo la operación en ese momento.
+
+## Para qué se usa
+
+El mismo mecanismo de OTP aplica a varias operaciones. Cambia el **permiso** que debe tener quien genera el código.
+
+### Punto de venta
+
+| Operación | Cuándo pide OTP | Permiso del autorizador | Más información |
+| --- | --- | --- | --- |
+| **Cortesía** | El cajero no tiene permiso para aplicar cortesía | Autorizar cortesías (`pos.cortesia`) | [Nueva venta](/punto-de-venta/nueva-venta) · [Favoritos y cortesías](/punto-de-venta/favoritos-y-cortesias) |
+| **Desembolso de efectivo** | El cajero no puede registrar desembolsos solo | Autorizar desembolsos POS (`pos.cash_disbursements`) | [Sesiones de caja](/punto-de-venta/sesiones) |
+| **Reembolso de cupón NC** | Es un desembolso ligado a una nota de crédito Contado; sin permiso de desembolsos pide OTP | Autorizar desembolsos POS | [Sesiones de caja](/punto-de-venta/sesiones) · [Notas de crédito](/ventas/notas-credito) |
+| **Anular un desembolso o transferencia de efectivo** | Quien no tiene el permiso de desembolsos | Autorizar desembolsos POS | [Sesiones de caja](/punto-de-venta/sesiones) |
+| **Transferencia de efectivo entre cajas** | Según permisos del usuario en el turno | Autorizar desembolsos POS | [Sesiones de caja](/punto-de-venta/sesiones) |
+
+### Restaurantes
+
+| Operación | Cuándo pide OTP | Permiso del autorizador | Más información |
+| --- | --- | --- | --- |
+| **Cancelar un plato o una orden** ya tomada | Quien no tiene permiso para cancelar | Cancelar órdenes (`restaurant.orders.cancel`) | [Mesas y cuentas](/restaurantes/mesas-y-cuentas) · [Reportes de restaurante](/restaurantes/reportes) |
+
+## Ejemplo
+
+María es cajera y no tiene permiso de desembolsos. Un cliente Contado quiere el efectivo de una nota de crédito (cupón) en lugar de canjearlo en otra compra.
+
+1. María abre **Desembolsos**, elige el reembolso de la NC e indica el número.
+2. Pide a Luis (supervisor con permiso de desembolsos) que genere un **Código OTP**.
+3. Luis abre **Código OTP**, genera el código y se lo dicta.
+4. María lo escribe, confirma el desembolso y el efectivo sale de la caja.
+5. Ese código ya no sirve para otra operación.
+
+Si Luis tuviera el permiso y estuviera en la caja, podría hacer el desembolso **sin OTP**.
+
+## Buenas prácticas
+
+- Genera el código **en el momento**, no con anticipación: solo dura 5 minutos.
+- No reutilices capturas ni mensajes viejos: cada código es de un solo uso.
+- Asigna los permisos de autorización a roles de supervisor o gerente; deja al cajero sin esos permisos si quieres que siempre pida OTP. Ver [Usuarios y roles](/introduccion/usuarios).
+- Si el código falla, genera uno **nuevo**: el anterior pudo vencer o ya haberse usado.
+
+## Relación con roles
+
+En **Configuración → Roles**, módulo **Punto de venta** (y **Restaurantes** si aplica), marcas quién puede autorizar sin OTP:
+
+- **Autorizar cortesías**
+- **Autorizar desembolsos POS**
+- **Cancelar órdenes** (Restaurantes)
+
+Quien tiene el permiso actúa directo. Quien no lo tiene necesita el código de alguien que sí lo tenga.
