@@ -1,6 +1,6 @@
 ---
 title: Nueva venta
-description: 'Carrito, métodos de pago, hold, crédito y envío a cocina'
+description: 'Carrito, métodos de pago, cortesía, recargo de tarjeta, delivery, hold, crédito y envío a cocina'
 icon: 'cart-shopping'
 ---
 
@@ -43,6 +43,31 @@ La pantalla **Nueva venta** es el corazón del POS: buscas productos, armas el t
 
 Puedes **combinar** métodos (por ejemplo mitad efectivo y mitad transferencia).
 
+### Efectivo en otra moneda
+
+Si en **Configuración → Punto de Venta → Monedas** aceptas monedas adicionales en caja, al cobrar en **Efectivo** aparece un selector de **Moneda** (por defecto Pesos, DOP). Elige la moneda, indica el monto recibido en esa moneda y el sistema convierte con la tasa que definiste para el POS. Ver [Monedas](/introduccion/monedas).
+
+### Cortesía: permiso y código OTP
+
+La cortesía exige autorización:
+
+- Si tu usuario tiene el permiso de **autorizar cortesías** (`pos.cortesia`), aplicas la cortesía directamente.
+- Si no lo tiene, el cajero debe ingresar un **[código OTP](/introduccion/codigo-otp) de 6 dígitos** que genera un supervisor y se lo comunica. El código es de **un solo uso** y vence en **5 minutos**.
+
+Puedes agregar una nota (opcional) a la cortesía. Ver [Favoritos y cortesías](/punto-de-venta/favoritos-y-cortesias) y la guía completa del [código OTP](/introduccion/codigo-otp).
+
+### Recargo de pasarela (tarjeta)
+
+Si la pasarela con la que cobras tiene configurado un **Recargo al cliente (%)**, al elegir tarjeta el POS suma ese recargo **solo sobre el monto que se cobra con esa tarjeta** y lo reparte entre los productos del ticket. En el resumen aparece como **Recargo tarjeta**. Se configura en [Pasarelas de pago](/cajas-y-bancos/pasarelas-de-pago).
+
+### Propina de tarjeta
+
+Si activas **Permitir ajustar propina de tarjeta** en la configuración del POS, aparece **Ajustar propina** en la barra de acciones. La cajera busca el cobro de la sesión por el número de **autorización** y suma la propina escrita en el voucher. La factura **no cambia**.
+
+## Delivery
+
+Si activas **Aceptar Delivery** en la configuración del POS, el selector de tipo de orden incluye **Delivery**: eliges un cliente real (no Contado), escribes notas para el repartidor, ajustas el cargo por delivery si está activo y asignas el repartidor. Hay además un acceso **Órdenes de Delivery** con el contador de pendientes. Guía completa: [Delivery en el POS](/punto-de-venta/delivery).
+
 ## Órdenes en hold
 
 Cuando el cliente deja el ticket a medias:
@@ -75,10 +100,18 @@ Para mesas con cuenta abierta, el cobro suele iniciar desde Restaurantes → **C
 
 ## Pantalla de cliente (CFD)
 
-Algunas instalaciones usan una pantalla orientada al cliente (CFD) que muestra el total mientras cobras. Se configura según tu hardware y la opción disponible en el POS.
+La **pantalla del cliente (CFD)** muestra el carrito y el total mientras cobras. Es una **segunda ventana del mismo navegador** (comunicada con el POS dentro de la misma computadora y navegador), **no** hardware externo ni una pantalla conectada por separado.
+
+1. Activa **Usar pantalla del cliente (CFD)** en **Configuración → Punto de Venta → Operación en caja**.
+2. En Nueva venta, usa el botón de la pantalla del cliente en **Acciones rápidas**; se abre una ventana nueva.
+3. Arrastra esa ventana al monitor que mira el cliente.
+
+<Warning>
+  La ventana del cliente solo se actualiza si está abierta en el **mismo navegador y la misma máquina** que el POS. No funciona entre dos computadoras ni entre navegadores distintos.
+</Warning>
 
 ## Buenas prácticas
 
 - Verifica el almacén activo si vendes desde varios depósitos.
-- Usa cortesía solo con permiso y motivo claro.
+- Usa cortesía solo con permiso (o [código OTP](/introduccion/codigo-otp) del supervisor) y motivo claro.
 - Imprime o envía el ticket al cliente antes de la siguiente venta en cola.

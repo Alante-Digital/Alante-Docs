@@ -20,6 +20,9 @@ El **Punto de venta (POS)** está pensado para cobrar en persona: buscar product
   <Card title="Nueva venta" icon="cart-shopping" href="/punto-de-venta/nueva-venta">
     Carrito, pagos, crédito, hold e integración con restaurantes.
   </Card>
+  <Card title="Delivery" icon="truck" href="/punto-de-venta/delivery">
+    Órdenes a domicilio, repartidores y cargo por delivery.
+  </Card>
   <Card title="Favoritos y cortesías" icon="star" href="/punto-de-venta/favoritos-y-cortesias">
     Accesos rápidos y descuentos de cortesía controlados.
   </Card>
@@ -49,6 +52,17 @@ flowchart LR
     Arquea el efectivo (ciego o con esperado, según configuración) y consulta el reporte Z.
   </Step>
 </Steps>
+
+## Órdenes en hold y Delivery
+
+El menú lateral del POS incluye accesos que conviene tener a mano:
+
+- **Órdenes En Hold**: lista las ventas suspendidas (por almacén) con su identificador, cliente y motivo, para retomarlas o cancelarlas. Cómo suspender una venta: [Nueva venta](/punto-de-venta/nueva-venta).
+- **Órdenes de Delivery**: aparece cuando activas **Aceptar Delivery** en Configuración → Punto de Venta. Muestra las entregas pendientes y el histórico del día. Ver [Delivery en el POS](/punto-de-venta/delivery).
+
+<Warning>
+  Antes de cerrar la sesión, revisa los holds y las órdenes de delivery pendientes para no dejar ventas a medias.
+</Warning>
 
 ## Relación con otros módulos
 

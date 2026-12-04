@@ -42,9 +42,25 @@ La conciliación te permite comparar el **extracto del banco** con los movimient
 - **Primera:** lista movimientos desde el inicio de la cuenta hasta la fecha de corte (incluido el balance inicial).
 - **Siguientes:** lista el período desde el día después del último cierre hasta la nueva fecha de corte, más **tránsitos** (movimientos anteriores no marcados en un cierre previo, por ejemplo cheques o depósitos pendientes).
 
-## Historial y reportes
+## Historial de la conciliación
 
-Puedes consultar conciliaciones cerradas y su detalle para auditoría. Usa esos reportes cuando el contador pida evidencia del cuadre.
+Cada conciliación guarda una **bitácora de eventos** con quién hizo cada acción y cuándo. Ábrela con **Historial** en el listado de conciliaciones de la cuenta, o en el panel de historial del detalle y del reporte.
+
+| Evento | Significado |
+| --- | --- |
+| **Conciliación creada** | Se abrió la conciliación |
+| **Borrador guardado** | Se guardaron fecha, saldo y marcas sin cerrar |
+| **Conciliación cerrada** | Se cerró con diferencia 0 |
+| **Conciliación reabierta** | Se volvió a borrador; muestra quién cerró antes y cuándo, y cuántas conciliaciones posteriores quedaron por revisar |
+| **Pendiente de revisión** | Una conciliación posterior que debe revisarse y cerrarse de nuevo tras una reapertura |
+
+<Info>
+  Cuando reabres una conciliación, las posteriores de esa cuenta pasan a **Pendiente de revisión** y deben cerrarse de nuevo en orden. El historial deja constancia de ello.
+</Info>
+
+## Reportes
+
+Puedes consultar conciliaciones cerradas y su detalle (con el historial incluido) para auditoría. Usa esos reportes cuando el contador pida evidencia del cuadre.
 
 ## Recomendaciones
 

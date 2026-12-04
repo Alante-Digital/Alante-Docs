@@ -1,0 +1,120 @@
+---
+title: Reportes de Recursos Humanos
+description: 'Directorio, calculadora de regalías, vacaciones, comisiones, préstamos, novedades e incidencias'
+icon: 'chart-column'
+---
+
+El apartado **Reportes** de Recursos Humanos reúne los reportes del equipo en una sola pantalla de tarjetas.
+
+Ruta: **Recursos Humanos → Reportes**.
+
+<Info>
+  Necesitas el permiso **Ver reportes de RRHH** (`hr.reports.view`) o el permiso general de ver Recursos Humanos. El reporte de **incidencias** requiere además `hr.incidents.view`. Enviar comisiones o préstamos a nómina requiere permiso de editar nóminas.
+</Info>
+
+## Reportes disponibles
+
+<Columns cols={2}>
+  <Card title="Empleados" icon="users">
+    Directorio con filtros y columnas a elegir.
+  </Card>
+  <Card title="Calculadora de regalías" icon="gift">
+    Regalía pascual a partir de los 12 meses del año.
+  </Card>
+  <Card title="Balance de vacaciones" icon="umbrella-beach" href="/recursos-humanos/balance-vacaciones">
+    Días ganados, tomados y disponibles.
+  </Card>
+  <Card title="Comisiones" icon="percent" href="/recursos-humanos/comisiones">
+    Comisiones generadas y acumulativas.
+  </Card>
+  <Card title="Préstamos a empleados" icon="hand-holding-dollar" href="/recursos-humanos/prestamos">
+    Cuotas, saldos y descuentos por nómina.
+  </Card>
+  <Card title="Novedades" icon="list-check">
+    Novedades de nómina totalizadas por tipo.
+  </Card>
+  <Card title="Incidencias" icon="triangle-exclamation" href="/recursos-humanos/incidencias">
+    Bitácora disciplinaria consolidada.
+  </Card>
+</Columns>
+
+## Empleados (directorio)
+
+Directorio de empleados con filtros por **estado**, **departamento**, **posición** y **fecha de contratación**, más una búsqueda por texto. Eliges las **columnas** que quieres ver y exportas a **Excel** o **PDF**.
+
+## Calculadora de regalías
+
+Arma la regalía pascual de **uno o varios empleados** con los 12 meses del año, antes de generarla en nómina.
+
+<Steps>
+  <Step title="Elige el año">
+    Por defecto es el año en curso.
+  </Step>
+  <Step title="Selecciona empleados">
+    Marca los empleados (se listan los que no están inactivos). Puedes buscar por nombre.
+  </Step>
+  <Step title="Revisa los 12 meses">
+    Cada mes se llena solo con el salario de las **nóminas generadas o pagadas** con fecha de pago en ese mes. La Regalía Pascual ya generada **no** se cuenta como salario. Si un mes está vacío, escribe el monto cobrado.
+  </Step>
+  <Step title="Exporta">
+    Descarga el resultado en **Excel** o **PDF** (hasta 500 empleados por exportación).
+  </Step>
+</Steps>
+
+La regalía es el **salario acumulado del año dividido entre 12**.
+
+<Info>
+  Los montos que escribes a mano se usan **solo en esta pantalla y en la exportación**: no cambian nóminas ni historial. Para pagar la regalía usa [Regalía Pascual](/recursos-humanos/regalia-pascual).
+</Info>
+
+## Balance de vacaciones
+
+Días de vacaciones **ganados, tomados y disponibles** por empleado y año, con saldos por aniversario y arrastre. Detalle en [Balance de vacaciones](/recursos-humanos/balance-vacaciones).
+
+## Comisiones generadas
+
+Comisiones por período: ganancias por empleado y **estado** (pendiente, enviada a nómina o pagada). Desde aquí puedes **enviar a nómina** y exportar a Excel o PDF. Ver [Comisiones](/recursos-humanos/comisiones).
+
+## Comisiones acumulativas
+
+Reporte acumulativo por período: resumen por empleado y detalle de las **facturas de venta** que generan comisión, con exportación a Excel y PDF.
+
+## Préstamos a empleados
+
+Lista los préstamos activos con **plan de cuotas** y saldo pendiente.
+
+- **Siguiente descuento**: monto sugerido para la próxima nómina.
+- **Enviar selección a nómina**: crea novedades de descuento para los préstamos que marques.
+- Al **generar la nómina**, el abono se registra automáticamente en el préstamo.
+
+Ver [Préstamos a empleados](/recursos-humanos/prestamos).
+
+## Reporte de novedades
+
+Novedades de nómina **totalizadas por tipo** (horas extras, días trabajados, bonos, descuentos, etc.).
+
+| Filtro | Uso |
+| --- | --- |
+| **Desde / Hasta** | Rango de fechas |
+| **Nómina** | Una nómina específica o todas |
+
+Al hacer clic en una fila se despliega el **detalle por empleado** con código, horas, días y monto. Exporta a Excel o PDF.
+
+## Incidencias de empleados
+
+Bitácora de llamados de atención, amonestaciones, tardanzas y ausencias no justificadas, con tres vistas:
+
+| Vista | Contenido |
+| --- | --- |
+| **Por tipo** | Cantidad de incidencias y de empleados por tipo |
+| **Por empleado** | Total por empleado, departamento y desglose por tipo (ordenado de más a menos) |
+| **Detalle** | Número, fecha, empleado, tipo y descripción |
+
+Filtros: **Desde**, **Hasta**, **Tipo**, **Empleado** y **Departamento**. Exporta a **Excel** o **PDF**.
+
+## Relacionado
+
+- [Tablero de Recursos Humanos](/recursos-humanos/tablero)
+- [Incidencias](/recursos-humanos/incidencias)
+- [Nóminas](/recursos-humanos/nominas)
+- [Regalía Pascual](/recursos-humanos/regalia-pascual)

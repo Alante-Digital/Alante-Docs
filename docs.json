@@ -27,6 +27,7 @@
           "introduccion/facturacion-electronica",
           "introduccion/monedas",
           "introduccion/usuarios",
+          "introduccion/mi-cuenta-y-plan",
           "introduccion/codigo-otp",
           "actualizaciones"
         ]
@@ -50,6 +51,7 @@
           "punto-de-venta/tablero",
           "punto-de-venta/sesiones",
           "punto-de-venta/nueva-venta",
+          "punto-de-venta/delivery",
           "punto-de-venta/favoritos-y-cortesias",
           "punto-de-venta/reportes"
         ]
@@ -61,7 +63,8 @@
           "restaurantes/configuracion",
           "restaurantes/mesas-y-cuentas",
           "restaurantes/cocina",
-          "restaurantes/cobro-con-pos"
+          "restaurantes/cobro-con-pos",
+          "restaurantes/reportes"
         ]
       },
       {
@@ -134,6 +137,7 @@
           "fiscal/tablero",
           "fiscal/autorizaciones",
           "fiscal/documentos-fiscales",
+          "fiscal/buzon-ecf",
           "fiscal/comprobantes-recibidos",
           "fiscal/gastos-menores",
           "fiscal/recordatorios",
@@ -164,12 +168,14 @@
           "recursos-humanos/posiciones",
           "recursos-humanos/comisiones",
           "recursos-humanos/ausencias-vacaciones",
+          "recursos-humanos/incidencias",
           "recursos-humanos/politicas-vacaciones",
           "recursos-humanos/balance-vacaciones",
           "recursos-humanos/nominas",
           "recursos-humanos/tss",
           "recursos-humanos/regalia-pascual",
-          "recursos-humanos/prestamos"
+          "recursos-humanos/prestamos",
+          "recursos-humanos/reportes"
         ]
       },
       {
@@ -199,7 +205,9 @@
         "group": "API e integraciones",
         "pages": [
           "api-facturacion-electronica",
-          "api-soporte-tickets"
+          "api-soporte-tickets",
+          "api-catalogo-productos",
+          "api-aplicaciones-conectadas"
         ]
       }
     ]

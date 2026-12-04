@@ -31,11 +31,27 @@ Cuando el cliente apruebe:
 
 El sistema crea la factura con la misma información, evitando trabajo duplicado.
 
+## Historial de versiones
+
+En el detalle de la cotización, la pestaña **Historial** lista las **versiones** que el sistema guarda automáticamente. Cada versión es una copia de la cotización en ese momento y se crea cuando:
+
+- Se **crea** la cotización
+- Se **actualiza** (el sistema registra un resumen de los cambios)
+- Se **envía por email**
+- Cambia su **estado**
+- Se **convierte a factura**
+
+La tabla muestra versión (la más reciente aparece como **Actual**), evento, estado, usuario, fecha, total y cantidad de ítems. Con **Ver** abres el detalle de esa versión (estado, número, moneda, total y líneas) para consultar qué se envió o cambió.
+
 ## Estados comunes
 
-- **Pendiente**: creada, aún sin respuesta
+- **Borrador**: en edición, aún no lista para enviar
+- **Pendiente**: creada, aún sin respuesta del cliente
+- **Enviada**: se envió al cliente por correo
 - **Aceptada**: aprobada por el cliente
 - **Rechazada**: no aprobada
+- **Expirada**: venció la vigencia
+- **Convertida**: ya se convirtió en factura
 
 ## Recomendaciones
 

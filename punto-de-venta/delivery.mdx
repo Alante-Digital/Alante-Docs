@@ -1,0 +1,171 @@
+---
+title: Delivery en el POS
+description: 'Órdenes a domicilio, repartidores, cargo por delivery, estados de entrega y reporte Z'
+icon: 'truck'
+---
+
+El **Delivery del POS** te permite vender para entrega a domicilio desde **Nueva venta**, asignar un **repartidor**, cobrar un **cargo por delivery** y dar seguimiento a cada entrega hasta que esté **pagada y entregada**.
+
+<Info>
+  Delivery del POS es **independiente del módulo Restaurantes**: no necesitas tener Restaurantes activo. Si ambos están activos, las órdenes delivery de cocina y las del POS conviven en la misma pantalla de venta.
+</Info>
+
+## Activar Delivery
+
+<Steps>
+  <Step title="Abre la configuración del POS">
+    Ve a **Configuración → Punto de Venta**, sección **Delivery**.
+  </Step>
+  <Step title="Aceptar Delivery">
+    Activa **Aceptar Delivery**. Habilita el tipo de orden Delivery, el listado de órdenes y la gestión de repartidores.
+  </Step>
+  <Step title="Cargo por delivery (opcional)">
+    Activa **Cobrar cargo por Delivery** y define el **monto por defecto**. El cajero puede ajustar el monto en cada venta.
+  </Step>
+</Steps>
+
+Al guardar, aparecen:
+
+- **Órdenes de Delivery** en el menú del POS.
+- **Repartidores** en el menú de Configuración (sección Punto de Venta).
+
+## Repartidores
+
+Ruta: **Configuración → Repartidores**.
+
+| Campo | Uso |
+| --- | --- |
+| **Nombre** | Obligatorio. Aparece en el ticket y en la orden |
+| **Documento** | Cédula o ID (opcional) |
+| **Teléfono** | Opcional |
+| **Empleado** | Vincula con un empleado de [RRHH](/recursos-humanos/empleados) (opcional) |
+| **Usuario** | Vincula con un usuario del sistema (opcional) |
+| **Activo** | Solo los repartidores activos se pueden elegir en la venta |
+
+<Info>
+  Necesitas permiso de configuración (`settings.edit`) para crear, editar o eliminar repartidores.
+</Info>
+
+## Crear una orden de delivery
+
+<Steps>
+  <Step title="Abre Nueva venta">
+    Con una [sesión abierta](/punto-de-venta/sesiones), entra a **Nueva venta**.
+  </Step>
+  <Step title="Elige tipo de orden Delivery">
+    En el selector de tipo de orden elige **Delivery**.
+  </Step>
+  <Step title="Selecciona el cliente">
+    Delivery exige un **cliente real**. El cliente de contado no sirve: el sistema muestra *«Para Delivery debes seleccionar un cliente (no Contado)»*. La dirección, ciudad y teléfono se toman de la ficha del cliente.
+  </Step>
+  <Step title="Notas, cargo y repartidor">
+    Escribe las **notas de delivery** (indicaciones para el repartidor, máx. 2000 caracteres), ajusta el **cargo por Delivery** si está activo y elige el **repartidor**.
+  </Step>
+  <Step title="Cobra o deja pendiente">
+    Cobra en el momento, deja la orden en [hold](/punto-de-venta/nueva-venta) o factúrala a crédito para cobrarla cuando el repartidor regrese.
+  </Step>
+</Steps>
+
+<Tip>
+  El repartidor se asigna **al crear la venta** y no se cambia desde la lista de órdenes, porque puede haber salido ya impreso en la factura.
+</Tip>
+
+El ticket impreso incluye la dirección, el teléfono del cliente y el **nombre del repartidor**.
+
+## Cargo por delivery
+
+Cuando **Cobrar cargo por Delivery** está activo y el tipo de orden es Delivery:
+
+- El cargo se **suma al total** de la venta, después de los productos y el ITBIS (no se calcula ITBIS sobre el cargo).
+- Si no tocas el campo, se usa el **monto por defecto**; si lo cambias, se usa tu monto.
+- Si el cargo está desactivado, el total no cambia.
+
+### Cómo se contabiliza
+
+El cargo **no se mezcla con el subtotal de productos**. Al emitir la factura, el asiento contable registra:
+
+- **Ingresos por ventas**: total menos ITBIS, propina legal y cargo delivery.
+- **Cargo Delivery**: línea aparte, en la misma cuenta de ventas, con descripción *«Cargo Delivery Factura …»*.
+
+Así puedes distinguir en el [libro diario](/contabilidad/libro-diario) cuánto ingresó por producto y cuánto por entrega.
+
+## Órdenes de Delivery (seguimiento)
+
+Ruta: **Punto de venta → Órdenes de Delivery**.
+
+La pantalla tiene dos pestañas:
+
+| Pestaña | Contenido |
+| --- | --- |
+| **Pendientes** | Órdenes a las que les falta cobro o entrega |
+| **Histórico del día** | Entregadas y pagadas del día, y las canceladas del día |
+
+Cada orden muestra cliente, teléfono, dirección, repartidor, total y su estado combinado.
+
+### Estados
+
+Una orden queda **completa solo cuando está pagada y entregada**.
+
+```mermaid
+flowchart LR
+  A[Pendiente] --> B[Despachada]
+  B --> C[Entregada]
+  A --> D[Cancelada]
+  B --> D
+```
+
+| Estado de entrega | Significado |
+| --- | --- |
+| **Pendiente entrega** | La orden se creó pero aún no sale |
+| **Despachada** | El repartidor ya salió con el pedido |
+| **Entregada** | El cliente recibió el pedido |
+| **Cancelada** | La entrega se canceló |
+
+Junto al estado de entrega se muestra el de cobro: **Pagada** o **Sin pagar**.
+
+### Acciones
+
+| Botón | Qué hace |
+| --- | --- |
+| **Despachar** | Marca la orden como despachada (registra la hora de salida) |
+| **Marcar entregada** | Marca como entregada (registra la hora de entrega) |
+| **Cobrar** | Abre Nueva venta para cobrar la venta en espera |
+| **Pagar factura** | Abre Nueva venta para cobrar la factura a crédito pendiente |
+
+<Info>
+  Cobrar o cambiar estados requiere el permiso de crear ventas en el POS. Ver el listado requiere permiso de ver el POS.
+</Info>
+
+### Panel rápido dentro de Nueva venta
+
+En Nueva venta hay un acceso **Órdenes de Delivery** con el contador de pendientes. Abre un panel lateral con las órdenes pendientes y el histórico del día para despachar o marcar entregas sin salir de la venta.
+
+## Delivery y el Reporte Z
+
+Al cerrar la sesión, el [Reporte Z](/punto-de-venta/sesiones) (pantalla, impresión y correo de cierre) incluye la sección **DELIVERY** con:
+
+| Línea | Qué cuenta |
+| --- | --- |
+| Total de órdenes | Todas las del turno |
+| Completadas | Pagadas y entregadas |
+| Pagadas sin entregar | Cobradas, aún en camino |
+| Entregadas sin pagar | Entregadas pero con saldo pendiente |
+| Sin pagar ni entregar | Abiertas por completo |
+| Canceladas | Canceladas en el turno |
+| **Cargo delivery total** | Suma de cargos (solo si hubo cargos) |
+
+<Warning>
+  Antes de cerrar el turno revisa las pendientes en **Órdenes de Delivery**: las líneas **pagadas sin entregar**, **entregadas sin pagar** y **sin pagar ni entregar** del Reporte Z indican órdenes que aún no están completas.
+</Warning>
+
+## Buenas prácticas
+
+- Mantén la lista de repartidores al día y desactiva a quienes ya no trabajan.
+- Completa teléfono y dirección en la ficha del cliente antes de la primera orden.
+- Despacha y marca entregadas en tiempo real para que el Reporte Z cuadre.
+
+## Relacionado
+
+- [Nueva venta](/punto-de-venta/nueva-venta)
+- [Tablero del POS](/punto-de-venta/tablero)
+- [Configuración de la organización](/introduccion/configuracion)

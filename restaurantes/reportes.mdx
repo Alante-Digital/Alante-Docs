@@ -1,0 +1,90 @@
+---
+title: Reportes de Restaurantes
+description: 'Órdenes del día con historial por persona y reporte de productos cancelados'
+icon: 'chart-column'
+---
+
+El módulo Restaurantes tiene su propio apartado de **Reportes** para auditar qué pasó en el salón y la cocina: quién tomó cada orden, quién la cerró o canceló y qué productos se anularon después de tomados.
+
+Ruta: **Restaurantes → Reportes**. Verás dos reportes:
+
+<Columns cols={2}>
+  <Card title="Órdenes del día" icon="clipboard-list">
+    Todas las órdenes de una fecha, su estado y el historial de quién intervino.
+  </Card>
+  <Card title="Productos cancelados" icon="ban">
+    Productos anulados en pedidos ya tomados, con motivo, autorización e inventario.
+  </Card>
+</Columns>
+
+<Info>
+  Ambos reportes requieren el permiso de **ver órdenes** de Restaurantes (`restaurant.orders.view`). Si no lo tienes, el apartado Reportes no aparece.
+</Info>
+
+## Órdenes del día
+
+Lista las órdenes de restaurante de **una fecha**, con su estado actual, mesa o canal, mesero y las personas que intervinieron en cada cambio.
+
+### Filtros
+
+| Filtro | Uso |
+| --- | --- |
+| **Fecha** | Día a revisar |
+| **Estado** | Todos, o un estado específico de la orden |
+| **Sucursal** | Solo aparece si tienes [sucursales](/restaurantes/configuracion) configuradas |
+
+Los filtros se aplican al instante al cambiarlos.
+
+### Qué muestra
+
+- Tarjetas resumen: **cantidad de órdenes**, **total** y **conteo por estado**.
+- Tabla con **orden**, **hora**, **mesa / canal** (mesa, para llevar o delivery), **mesero**, **estado**, **quién intervino** y **total**.
+- Botón **Historial** en cada fila: línea de tiempo con quién **creó, envió, preparó, sirvió, cerró o canceló** la orden, con fecha, hora y motivo cuando aplica.
+
+### Imprimir y exportar
+
+Desde el encabezado del reporte:
+
+- **Imprimir**
+- **Exportar a Excel**
+- **Exportar a PDF**
+
+<Tip>
+  Úsalo al cierre del día para resolver preguntas como «¿quién canceló la cuenta de la mesa 4?» o «¿a qué hora salió la orden de cocina?».
+</Tip>
+
+## Productos cancelados
+
+Histórico de **productos cancelados en pedidos ya tomados** (mesa, para llevar o delivery) de una fecha: sirve para auditar mermas y cancelaciones autorizadas con OTP.
+
+### Filtros
+
+- **Fecha**
+- **Sucursal** (si aplica)
+
+### Qué muestra
+
+Tarjetas resumen: **productos cancelados**, **cantidad total** y **con salida de inventario**.
+
+| Columna | Significado |
+| --- | --- |
+| **Fecha/hora** | Cuándo se canceló |
+| **Pedido** | Número de la orden |
+| **Tipo** | Mesa, Para llevar o Delivery |
+| **Producto** y **Cant.** | Qué se canceló y cuánto |
+| **Motivo** | Razón registrada |
+| **Inventario** | Si se dio **salida de inventario** al anularse (el producto ya se había preparado o descontado) |
+| **Origen** | Desde dónde se canceló: **POS**, **Mesas** o **Cocina** |
+| **Canceló** | Usuario que ejecutó la cancelación |
+| **Autorizó** | Usuario que autorizó (por ejemplo, con OTP desde el POS) |
+
+<Info>
+  Las cancelaciones hechas desde el POS pueden requerir un código **OTP** de autorización. Ver [Mesas y cuentas](/restaurantes/mesas-y-cuentas).
+</Info>
+
+## Relacionado
+
+- [Tablero de Restaurantes](/restaurantes/tablero)
+- [Mesas y cuentas](/restaurantes/mesas-y-cuentas)
+- [Cocina](/restaurantes/cocina)
+- [Cobro con POS](/restaurantes/cobro-con-pos)

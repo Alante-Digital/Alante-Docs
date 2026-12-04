@@ -1,0 +1,91 @@
+---
+title: Incidencias de empleados
+description: 'Bitácora de llamados de atención, amonestaciones, tardanzas y ausencias no justificadas'
+icon: 'triangle-exclamation'
+---
+
+**Incidencias** es el expediente disciplinario de tu equipo: cada llamado de atención, amonestación, tardanza o ausencia no justificada queda registrado con fecha, descripción y, si quieres, un documento adjunto.
+
+Ruta: **Recursos Humanos → Incidencias**.
+
+<Info>
+  El menú **Incidencias** solo aparece si tu rol tiene permiso de **ver incidencias** (`hr.incidents.view`). Crear, editar y eliminar tienen permisos propios: `hr.incidents.create`, `hr.incidents.edit` y `hr.incidents.delete`. Ver [Usuarios y roles](/introduccion/usuarios).
+</Info>
+
+## Tipos de incidencia
+
+| Tipo | Cuándo usarlo |
+| --- | --- |
+| **Llamado de atención verbal** | Advertencia hablada que quieres dejar documentada |
+| **Llamado de atención escrito** | Advertencia formal por escrito |
+| **Amonestación** | Sanción disciplinaria |
+| **Tardanza** | Llegada tarde; exige indicar los **minutos** (1 a 1,440) |
+| **Ausencia no justificada** | Falta sin justificar; también se crea sola desde [Ausencias y Vacaciones](/recursos-humanos/ausencias-vacaciones) |
+| **Otra** | Cualquier otro hecho que debas registrar |
+
+## Listado
+
+La pantalla principal muestra una tabla con **número**, **empleado**, **tipo**, **fecha**, **origen** y acciones. Filtros disponibles:
+
+- Empleado
+- Tipo
+- Departamento
+- Rango de fechas
+
+Cada incidencia tiene un número consecutivo propio de la organización.
+
+## Registrar una incidencia
+
+<Steps>
+  <Step title="Nueva incidencia">
+    En **Incidencias** pulsa **Nueva incidencia**. También puedes entrar desde la ficha del empleado, en su pestaña de incidencias, y el empleado llega preseleccionado.
+  </Step>
+  <Step title="Completa los datos">
+    Elige el **empleado** (solo empleados activos), el **tipo**, la **fecha en que ocurrió** y la **descripción** (mínimo 3 caracteres, máximo 5,000). Si el tipo es **Tardanza**, indica los minutos.
+  </Step>
+  <Step title="Notificación y adjunto">
+    Marca **El empleado fue notificado** si ya se le comunicó. Puedes adjuntar un archivo (PDF, JPG, PNG, DOC o DOCX, hasta 10 MB), por ejemplo una carta firmada.
+  </Step>
+  <Step title="Guardar">
+    Al guardar se abre el detalle de la incidencia.
+  </Step>
+</Steps>
+
+<Warning>
+  Los **minutos de tardanza** solo se aceptan con el tipo Tardanza, y son obligatorios en ese caso.
+</Warning>
+
+## Detalle, impresión y adjunto
+
+En el detalle ves todos los datos, el origen (registro manual o ausencia no justificada), si el empleado fue notificado y quién la creó. Desde ahí puedes:
+
+- **Imprimir** una constancia con el membrete de tu organización.
+- **Descargar** el adjunto.
+- **Editar** o **eliminar**, si tienes el permiso.
+
+## Incidencias que se crean solas
+
+Cuando apruebas una solicitud de tipo **Ausencia no justificada**, el sistema crea automáticamente una incidencia del mismo tipo, con fecha de inicio de la ausencia y una descripción (el motivo, o un texto con las fechas y los días).
+
+- En estas incidencias solo puedes editar la **descripción** y la marca de **notificado**.
+- **No se pueden eliminar** directamente. Para retirarla del expediente, **cancela la ausencia**: la incidencia se elimina junto con ella.
+
+## En la ficha del empleado
+
+La ficha del empleado muestra sus incidencias, con un resumen por tipo, un acceso para **crear** una nueva y un enlace al listado filtrado por ese empleado. Ver [Empleados](/recursos-humanos/empleados).
+
+## Reporte de incidencias
+
+El consolidado por tipo y por empleado, con exportación a Excel y PDF, está en [Reportes de Recursos Humanos](/recursos-humanos/reportes).
+
+## Buenas prácticas
+
+- Registra el hecho el mismo día, mientras los detalles están frescos.
+- Adjunta la carta o acta firmada para respaldar la sanción.
+- Marca **empleado notificado** solo cuando realmente se le haya comunicado.
+
+## Relacionado
+
+- [Ausencias y Vacaciones](/recursos-humanos/ausencias-vacaciones)
+- [Empleados](/recursos-humanos/empleados)
+- [Reportes de Recursos Humanos](/recursos-humanos/reportes)

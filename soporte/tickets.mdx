@@ -8,15 +8,21 @@ description: 'Crear, asignar, responder y resolver tickets de soporte'
 ## Crear un ticket
 
 1. Ve a **Soporte → Tickets → Nuevo**
-2. Elige canal (web, email, WhatsApp…), cliente, asunto y prioridad
+2. Elige el **origen** (web, email, WhatsApp…), el **canal** de atención, cliente, asunto y prioridad
 3. Agrega etiquetas y campos personalizados si tu organización los usa
 4. Guarda
 
+<Info>
+  El **origen** es por dónde llegó el caso (web, email, WhatsApp…). El **Canal** de atención es el equipo que lo lleva (Soporte, Ventas, Onboarding…). Los canales se definen en [Canales de atención](/soporte/configuracion-canales).
+</Info>
+
 ## Trabajando un ticket
+
+La pantalla del ticket organiza el trabajo en pestañas: **Conversación**, **Tareas**, **Actividad** (historial de cambios, del más reciente al más antiguo), **Notas** y, si tu usuario tiene acceso a CRM, **CRM**. Si el ticket es de WhatsApp y la ventana de 24 h está cerrada, verás un aviso: solo puedes dejar nota interna o enviar una plantilla (ver [WhatsApp](/soporte/whatsapp)).
 
 Desde el detalle puedes:
 
-- Cambiar **estado** (abierto, en curso, pendiente, resuelto, cerrado, etc.)
+- Cambiar **estado** (Nuevo, Abierto, Pendiente, En Espera, Resuelto, Cerrado, Cancelado)
 - **Asignar** agente o dejarlo sin asignar
 - Responder al cliente (comentario **público**) o dejar **nota interna**
 - Adjuntar archivos
@@ -25,12 +31,43 @@ Desde el detalle puedes:
 - Vincular o desvincular una [oportunidad CRM](/crm/oportunidades)
 - Relacionar tickets entre sí, o **fusionar / dividir** cuando el caso lo requiera
 - Vigilar (watch) el ticket para recibir actualizaciones
+- Cambiar el **canal de atención** del ticket
+
+### Tareas dentro del ticket
+
+En la pestaña **Tareas** registras seguimientos internos del ticket; **no se envían al cliente**. Cada tarea tiene un tipo (**Llamada**, **Email**, **Reunión**, **Demo**, **Tarea** o **Nota**), asunto, descripción, fecha programada, duración y responsable (por defecto, quien la crea).
+
+- Puedes **completar**, **cancelar**, editar (mientras no esté completada) o eliminar una tarea
+- Cada tarea admite comentarios, reacciones y fijarla (pin)
+- Las tareas pendientes de tipo llamada, email, reunión, demo o tarea se sincronizan con el calendario del responsable; las de tipo **Nota** no
+- Crear o modificar tareas requiere el permiso **Editar tickets**
 
 ### Vistas útiles
 
 - **Mis tickets**: lo asignado a ti
 - **Sin asignar**: cola para tomar trabajo
-- Vistas guardadas y acciones masivas (según permisos)
+- Vistas guardadas (según permisos)
+- Filtro por **Canal** de atención
+
+### Acciones masivas
+
+En la lista de tickets, marca la casilla de uno o varios tickets (o la del encabezado para toda la página) y pulsa **Acciones**. Un asistente de dos pasos te deja elegir una acción y confirmarla; se aplica solo a los tickets seleccionados de esa página:
+
+| Acción | Qué hace |
+|---|---|
+| Cambiar estado | Pasa todos al mismo estado |
+| Cambiar prioridad | Define la misma prioridad |
+| Asignar agente | Asigna a un agente o los deja sin asignar |
+| Cambiar canal | Los mueve a otro canal; si el agente actual no pertenece a ese canal, el ticket queda sin asignar |
+| Cambiar tipo | Reclasifica el tipo del ticket |
+| Agregar etiqueta | Suma una etiqueta (sin duplicar) |
+| Quitar etiqueta | Retira una etiqueta de los tickets seleccionados |
+| Asignar SLA | Aplica una política de SLA activa, o la quita |
+| Cerrar tickets | Los marca como cerrados; los ya cerrados no cambian |
+
+<Info>
+  Las acciones masivas requieren el permiso **Editar tickets**. Solo afectan a los tickets de los canales que puedes ver (ver [Canales de atención](/soporte/configuracion-canales)).
+</Info>
 
 ## Satisfacción
 

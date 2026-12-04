@@ -392,13 +392,13 @@ La respuesta `201` incluye `secret` **una sola vez**. El listado (`GET /webhooks
 **Verificar firma** sobre el **body crudo** (JSON tal cual llega):
 
 ```
-X-Alante-Signature: sha256=<hex HMAC-SHA256(body, secret)>
+X-Alante-Signature: t=<unix>,v1=<hex HMAC-SHA256("<t>.<body>", secret)>
 X-Alante-Event: support.ticket.created
 X-Alante-Delivery: <uuid del evento>
 Content-Type: application/json
 ```
 
-Comparar con `hash_equals`. Un `410 Gone` desactiva ese endpoint.
+Comparar `v1` con `hash_equals` / `timingSafeEqual`. Un `401`/`403`/`404`/`410` desactiva ese endpoint.
 
 Como respaldo opcional, puedes seguir haciendo poll cada ~30 min con `GET /tickets/summary` y `GET /tickets`.
 

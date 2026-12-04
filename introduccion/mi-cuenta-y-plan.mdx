@@ -1,0 +1,174 @@
+---
+title: Mi cuenta y plan
+description: 'Prueba gratis, tarjeta, cobro automático con Polar, cambio de plan, facturas, suspensión y cancelación'
+icon: 'credit-card'
+---
+
+**Mi cuenta** es la pantalla donde ves tu **plan**, el **próximo cobro**, las **facturas de la licencia** y administras la tarjeta con la que se paga Alante Digital.
+
+Ruta: **Configuración → Mi cuenta**.
+
+<Info>
+  Necesitas el permiso **Mi cuenta** (`settings.my-account.view`). Normalmente lo tiene el propietario o un administrador de la organización. Ver [Usuarios y roles](/introduccion/usuarios).
+</Info>
+
+## Qué ves en Mi cuenta
+
+| Bloque | Qué muestra |
+| --- | --- |
+| **Tu plan** | Plan actual (Básico, Superior o Avanzado, con las apps adicionales si las tienes) y el enlace **Cambiar de plan** |
+| **Monto, ciclo y próxima fecha** | Cuánto se cobra (en dólares), si el ciclo es mensual o anual y cuándo ocurre el siguiente cobro |
+| **Miembros** | Usuarios que pertenecen a la organización |
+| **Aplicaciones incluidas** | Módulos activos en tu licencia (Ventas, Inventario, CRM, Soporte, etc.) |
+| **Balance pendiente de pago** | Total de facturas de la licencia que aún no se han pagado |
+| **Facturas** | Historial de facturas de la licencia, con NCF, vencimiento, monto, balance, estado y enlace **Ver factura** |
+
+## Prueba gratis e inscripción de la tarjeta
+
+Al crear una organización nueva eliges un plan e inscribes tu tarjeta en el checkout seguro de **Polar** (el procesador de pagos de Alante). **No se cobra en ese momento**: empiezas con un período de prueba.
+
+- El primer cobro es el **día 1 del mes siguiente**.
+- Si te registras **a partir del día 20**, el primer cobro pasa al día 1 del mes **posterior** al siguiente (tienes más días de prueba).
+
+Si tu organización ya existía y todavía no inscribiste la tarjeta:
+
+<Steps>
+  <Step title="Abre Mi cuenta">
+    Ve a **Configuración → Mi cuenta**. Verás el aviso para inscribir la tarjeta.
+  </Step>
+  <Step title="Inscribir tarjeta">
+    Pulsa **Inscribir tarjeta**. Se abre el checkout de Polar sobre la misma pantalla.
+  </Step>
+  <Step title="Confirma">
+    Completa los datos de la tarjeta. El primer cobro automático queda programado para el **próximo día 1**.
+  </Step>
+</Steps>
+
+<Warning>
+  Si cierras el checkout sin terminar, la tarjeta no queda inscrita. Pulsa **Inscribir tarjeta** de nuevo.
+</Warning>
+
+<Note>
+  En los ambientes de demostración y pruebas de Alante no se inscribe tarjeta ni se cobran licencias.
+</Note>
+
+## Cuándo se cobra
+
+- El cobro de la suscripción es el **día 1 de cada mes a las 7:00 a. m.** (hora de Santo Domingo).
+- Con **ciclo anual**, el cobro es **una vez al año** en esa misma fecha de renovación.
+- Se cobra a la tarjeta inscrita; los importes se muestran en dólares (US$).
+
+### Aviso de 3 días antes
+
+Tres días antes del cobro, Alante envía un **correo a los propietarios** de la organización con el monto, la fecha y la tarjeta que se va a usar. Así puedes corregir la tarjeta a tiempo.
+
+### Si el cobro falla
+
+1. Mi cuenta muestra un aviso rojo: *no pudimos cobrar tu suscripción*. Si hay una factura pendiente, indica su número.
+2. Polar **reintenta** el cobro. Un día antes de cada reintento recibes un correo de recordatorio.
+3. Actualiza tu tarjeta con **Actualizar tarjeta** para que el siguiente intento funcione.
+4. Si los reintentos se agotan, la suscripción se revoca y la organización se **suspende** (ver más abajo).
+
+## Actualizar la tarjeta
+
+Con una suscripción activa, pulsa **Actualizar tarjeta** en Mi cuenta. Se abre el **portal de Polar**, donde puedes cambiar el método de pago, ver los cobros y descargar recibos.
+
+<Tip>
+  Polar también envía por correo el enlace al portal de cliente.
+</Tip>
+
+## Cambiar plan, apps o ciclo anual
+
+Desde Mi cuenta pulsa **Cambiar de plan** (o ve a la pantalla **Cambiar suscripción**). Elige en un solo lugar:
+
+| Opción | Detalle |
+| --- | --- |
+| **Ciclo de cobro** | **Mensual** o **Anual**. El pago anual tiene un **10 % de descuento** frente a 12 meses |
+| **Plan** | Básico, Superior o Avanzado |
+| **Apps adicionales** | CRM, Proyectos, Restaurantes y Soporte |
+
+El resumen **Tu suscripción** muestra el total mensual o anual antes de confirmar.
+
+<Steps>
+  <Step title="Selecciona la combinación">
+    Marca ciclo, plan y apps. Cada combinación corresponde a un producto de Polar.
+  </Step>
+  <Step title="Confirma el cambio">
+    Pulsa confirmar. Polar procesa el cambio sobre tu suscripción existente.
+  </Step>
+  <Step title="Espera la confirmación">
+    Mi cuenta muestra *Estamos actualizando tu plan…* hasta que Polar confirme. Entonces el plan y las apps se actualizan en Alante.
+  </Step>
+</Steps>
+
+<Warning>
+  Para cambiar de plan primero debes tener la **tarjeta inscrita**. Si no, la pantalla te pedirá inscribirla en Mi cuenta.
+</Warning>
+
+<Info>
+  Si tenías apps activadas manualmente por Alante que no forman parte de la combinación que elijas, **se apagan** cuando Polar confirma el cambio. La pantalla te lo advierte antes de confirmar.
+</Info>
+
+Si no ves **Cambiar de plan**, o una combinación aún no está disponible para cobrar, escríbenos: WhatsApp **829-734-7101** o **info@alantedigital.com**.
+
+## Facturas de la licencia
+
+Cada cobro de Polar genera una **factura** visible en la tabla **Facturas** de Mi cuenta:
+
+- **Pagada** o **Pendiente**, con su balance.
+- **Ver factura** abre la versión pública (para imprimir o compartir con contabilidad).
+- El **Balance pendiente de pago** suma lo que aún se debe.
+
+### Comprobante fiscal (e-CF) en el cobro
+
+Si tu licencia tiene activada la emisión de e-CF sobre los cobros de Polar, Alante emite un comprobante electrónico a nombre de tu empresa (**E31** con crédito fiscal, o **E32** cuando el cliente no califica a crédito fiscal). Requisitos:
+
+- Tu organización debe tener **RNC** registrado.
+- La emisión está habilitada para tu licencia (se activa desde Alante; pídelo a soporte).
+
+<Info>
+  Si alguna condición no se cumple, la factura se emite igual **sin e-CF**. El cobro nunca se bloquea por esto.
+</Info>
+
+## Suspensión por falta de pago
+
+Cuando Polar revoca la suscripción (por ejemplo, tras agotar los reintentos de cobro), la organización pasa a estado **suspendido** y al entrar verás la pantalla **«Tu acceso está en pausa»**.
+
+- Tus datos **no se borran**.
+- Si eres el **propietario**, verás el botón para **reactivar**: abre el checkout de Polar para volver a suscribirte y, al confirmarse el pago, la organización se reactiva.
+- Si no eres propietario, pide al propietario que reactive o contacta a soporte.
+
+## Cancelar la cuenta
+
+<Warning>
+  Cancelar **te hace perder el acceso a la organización de inmediato**. Para volver tendrás que suscribirte de nuevo (sin conservar el período de prueba anterior).
+</Warning>
+
+1. En Mi cuenta pulsa **Cancelar**.
+2. Lee el aviso y pulsa **Cancelar cuenta y perder el acceso**.
+3. Escribe el **nombre exacto de la empresa** para confirmar.
+4. Pulsa **Sí, cancelar y perder el acceso**.
+
+Condiciones:
+
+- No puedes cancelar si tienes **facturas pendientes** de pago. Salda el balance primero.
+- Se desvincula la suscripción de Polar (o se cancela la recurrencia asociada, si tu licencia se cobra por recurrencia).
+
+### Reactivar después de cancelar
+
+El propietario puede entrar a la organización, ver la pantalla de pausa y usar **reactivar** para suscribirse otra vez con el mismo plan. Si prefieres otro plan, contáctanos.
+
+## Licencias cobradas por recurrencia o transferencia
+
+Algunas licencias no se cobran con tarjeta en Polar sino por **recurrencia** de facturación o transferencia. En ese caso Mi cuenta muestra el monto y la próxima fecha según esa recurrencia, y el cambio de plan se hace contactando a Alante.
+
+## Soporte
+
+- WhatsApp: **829-734-7101**
+- Correo: **info@alantedigital.com**
+
+## Relacionado
+
+- [Configuración de la organización](/introduccion/configuracion)
+- [Usuarios y roles](/introduccion/usuarios)
+- [Facturación electrónica](/introduccion/facturacion-electronica)

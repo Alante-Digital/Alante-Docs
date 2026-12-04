@@ -12,11 +12,17 @@ Desde **Configuración** (icono en la barra de aplicaciones) defines cómo se ve
   <Card title="Generales" icon="building">
     Razón social, RNC, dirección y contacto.
   </Card>
+  <Card title="Fiscal" icon="receipt" href="/fiscal/autorizaciones">
+    RST, lotes de NCF y datos fiscales.
+  </Card>
   <Card title="Branding" icon="palette">
-    Logos, colores y varias marcas por sucursal.
+    Logos, colores y sucursales con sus almacenes y personas.
   </Card>
   <Card title="Usuarios y roles" icon="user-group" href="/introduccion/usuarios">
-    Invitaciones y permisos.
+    Invitaciones, permisos y usuarios inactivos.
+  </Card>
+  <Card title="Mi cuenta y plan" icon="credit-card" href="/introduccion/mi-cuenta-y-plan">
+    Suscripción, facturas del plan y tarjeta.
   </Card>
   <Card title="Monedas" icon="coins" href="/introduccion/monedas">
     Divisas y tipos de cambio.
@@ -24,10 +30,26 @@ Desde **Configuración** (icono en la barra de aplicaciones) defines cómo se ve
   <Card title="Facturación electrónica" icon="file-certificate" href="/introduccion/facturacion-electronica">
     Certificado y certificación DGII e-CF.
   </Card>
-  <Card title="Integraciones" icon="plug">
-    API Keys y Link de Pago Azul.
+  <Card title="Integraciones" icon="plug" href="/api-aplicaciones-conectadas">
+    API Keys, Link de Pago Azul y aplicaciones conectadas.
+  </Card>
+  <Card title="Punto de Venta" icon="cash-register" href="/punto-de-venta/tablero">
+    Tickets, arqueo, Delivery y cobro.
+  </Card>
+  <Card title="Repartidores" icon="truck" href="/punto-de-venta/delivery">
+    Quién entrega las órdenes de Delivery.
+  </Card>
+  <Card title="Restaurantes" icon="utensils" href="/restaurantes/configuracion">
+    Mesas, cocina y comportamiento del servicio.
+  </Card>
+  <Card title="Soporte" icon="headset" href="/soporte/configuracion-canales">
+    Canales de atención, email, WhatsApp, encuestas e IA.
   </Card>
 </Columns>
+
+<Info>
+  El menú de Configuración solo muestra las secciones de los módulos que tienes activos y a las que tu rol da acceso. Si no ves una sección, pide a un administrador que revise tus [permisos](/introduccion/usuarios).
+</Info>
 
 ## Información general
 
@@ -41,6 +63,7 @@ Desde **Configuración** (icono en la barra de aplicaciones) defines cómo se ve
 2. Nombre interno y de marca, colores, logo (JPG/PNG/GIF, máx. 2 MB)
 3. Email, teléfono, sitio web y dirección
 4. Puedes tener varias marcas y elegir la principal en documentos
+5. Al editar una marca como **sucursal**, asígnale **almacenes** y **personas**: quien está en una sucursal solo ve lo de ella. Más detalle en [Usuarios](/introduccion/usuarios#sucursales-branding-y-alcance-de-cada-usuario)
 
 ## Facturación y cotizaciones
 
@@ -60,6 +83,8 @@ Desde **Configuración** (icono en la barra de aplicaciones) defines cómo se ve
 - Pie de tickets y cantidad de copias
 - Correos para **resumen de cierre** de sesión
 - **Permitir que el cajero vea el efectivo esperado** (arqueo ciego vs supervisado)
+- Sección **Delivery**: aceptar Delivery y cobrar cargo por delivery. Ver [Delivery en el POS](/punto-de-venta/delivery)
+- **Repartidores** (menú de Configuración, aparece cuando Delivery está activo): [alta y vínculo con empleados o usuarios](/punto-de-venta/delivery#repartidores)
 
 Detalle de operación: [Punto de venta](/punto-de-venta/tablero).
 
@@ -86,6 +111,9 @@ Crea claves para conectar Alante con otros sistemas:
 
 - [API de facturación electrónica](/api-facturacion-electronica)
 - [API de tickets de soporte](/api-soporte-tickets)
+- [API de catálogo de productos](/api-catalogo-productos)
+
+Si en lugar de una clave de la organización necesitas ver o revocar las apps a las que diste permiso con tu usuario, consulta [Aplicaciones conectadas](/api-aplicaciones-conectadas).
 
 <Warning>
   Copia la API Key en el momento de crearla: suele mostrarse **una sola vez**. Quien crea la key es el actor de la API de soporte (comentarios y asignación).
@@ -101,4 +129,4 @@ Ver [Políticas de vacaciones](/recursos-humanos/politicas-vacaciones).
 
 ## Mi cuenta / licencia
 
-Facturas del plan, métodos de pago y tarjetas (incluido 3D Secure cuando corresponda).
+Suscripción, facturas del plan, método de pago, cambio de plan y fechas de cobro: [Mi cuenta y plan](/introduccion/mi-cuenta-y-plan).

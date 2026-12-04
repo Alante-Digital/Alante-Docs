@@ -1,0 +1,107 @@
+---
+title: "Aplicaciones conectadas"
+description: "Qué son las aplicaciones conectadas, cómo revocar su acceso y cómo solicitar una integración con Alante"
+icon: "plug-circle-check"
+---
+
+<Info>
+  Esta página explica, desde el punto de vista del **cliente**, qué significa que una aplicación esté «conectada» a tu cuenta y cómo desconectarla. Para conectar sistemas propios con API Key, consulta [API de facturación electrónica](/api-facturacion-electronica), [API de tickets de soporte](/api-soporte-tickets) o [API de catálogo de productos](/api-catalogo-productos).
+</Info>
+
+## Qué es una aplicación conectada
+
+Una **aplicación conectada** es un programa externo (por ejemplo **Alante Agents**) al que **una persona de tu organización dio permiso** para actuar en su nombre dentro de Alante Digital.
+
+- El usuario inicia la conexión **desde la aplicación externa** con «Iniciar sesión con Alante Digital».
+- Alante muestra una pantalla de **consentimiento**: qué podrá hacer la aplicación, qué **no** podrá hacer y a **qué organización** se conecta.
+- Al aceptar, la aplicación opera **con los mismos permisos que ese usuario** en esa organización. Si el usuario no puede hacer algo en Alante, la aplicación tampoco.
+
+<Warning>
+  Una aplicación conectada **no es lo mismo que una API Key**. La API Key pertenece a la organización y se crea en **Configuración → Integraciones → API Keys**. La aplicación conectada pertenece a un **usuario** y se otorga por consentimiento.
+</Warning>
+
+### Qué nunca puede hacer una aplicación conectada
+
+- Entrar a otras organizaciones aparte de la que el usuario eligió.
+- Cambiar la contraseña ni administrar usuarios de Alante.
+- Editar, cerrar, asignar o escalar tickets, a menos que el usuario haya concedido ese permiso en el consentimiento.
+
+## Dónde verlas
+
+Hay dos pantallas, según quién eres:
+
+| Pantalla | Quién la ve | Qué muestra |
+| --- | --- | --- |
+| **Configuración → Integraciones → Aplicaciones conectadas** | Administradores de la organización | Todas las aplicaciones que **cualquier usuario** de la organización conectó: aplicación, quién la conectó (nombre y correo) y sus permisos |
+| **Perfil → Integraciones** | Cada usuario | Las aplicaciones que **tú** autorizaste: organización, fecha de conexión, **último uso** y permisos |
+
+Si nadie ha conectado nada, verás un mensaje indicándolo.
+
+## Cómo revocar el acceso
+
+<Tabs>
+  <Tab title="Como usuario (Perfil)">
+    <Steps>
+      <Step title="Abre Perfil → Integraciones">
+        Desde tu perfil, entra a **Integraciones**.
+      </Step>
+      <Step title="Desconectar">
+        Busca la aplicación y pulsa **Desconectar**.
+      </Step>
+      <Step title="Confirma">
+        Confirma el aviso. La aplicación deja de actuar en tu nombre en esa organización.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Como administrador (Configuración)">
+    <Steps>
+      <Step title="Abre Configuración → Integraciones">
+        Baja a la sección **Aplicaciones conectadas**.
+      </Step>
+      <Step title="Revocar">
+        Pulsa **Revocar** junto a la aplicación y el usuario que la conectó.
+      </Step>
+      <Step title="Confirma">
+        Confirma el aviso. Se revoca el acceso de esa aplicación **para ese usuario** en tu organización.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Info>
+  El botón **Revocar** de Configuración requiere el permiso de editar integraciones (`settings.integrations.edit`) o el de editar la configuración. Sin él verás la lista, pero no el botón.
+</Info>
+
+La revocación es **inmediata**. Si más adelante quieres volver a usar la aplicación, el usuario tendrá que conectarla de nuevo.
+
+<Tip>
+  Revoca el acceso cuando una persona deje la empresa, cuando dejes de usar la aplicación o si notas un uso inesperado (revisa la fecha de **último uso** en Perfil → Integraciones).
+</Tip>
+
+## Quién emite las aplicaciones
+
+Las aplicaciones OAuth de terceros (**partners**) son **emitidas por Alante Digital**. **No hay un autoservicio** para registrar una aplicación propia: no puedes crear tu propio `client_id` desde la interfaz.
+
+Si ves una aplicación que no reconoces, revócala y avísanos.
+
+## Cómo solicitar acceso para tu aplicación
+
+Si eres una empresa o proveedor que quiere integrarse con Alante mediante «Iniciar sesión con Alante Digital»:
+
+1. Escríbenos con el nombre de tu aplicación, qué módulos necesitas (por ejemplo Soporte o Proyectos) y la **URL de retorno** (callback).
+2. Alante evalúa la solicitud y, si se aprueba, registra tu aplicación y te entrega las credenciales.
+3. Tus clientes conectan la aplicación desde la tuya y aceptan el consentimiento.
+
+**Contacto:**
+
+- WhatsApp: **829-734-7101**
+- Correo: **info@alantedigital.com**
+
+<Note>
+  Si lo que necesitas es que **tu propio sistema** (ERP, portal, sitio web) consulte o envíe datos a tu organización, probablemente te basta con una **API Key**: no requiere aprobación de Alante. Mira [API de catálogo de productos](/api-catalogo-productos) o [API de tickets de soporte](/api-soporte-tickets).
+</Note>
+
+## Relacionado
+
+- [Configuración de la organización](/introduccion/configuracion)
+- [Usuarios y roles](/introduccion/usuarios)

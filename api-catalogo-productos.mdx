@@ -1,0 +1,190 @@
+---
+title: "API Catálogo de Productos"
+description: "Consulta con API Key los productos vendibles de un almacén, con existencia y precio por nivel"
+icon: "boxes-stacked"
+---
+
+<Info>
+  Esta página es para **integradores** (por ejemplo, plataformas de delivery como PedidosYa o un sitio de comercio propio) que necesitan leer el catálogo de Alante desde otro sistema. Para administrar productos desde la interfaz, ve a [Productos](/inventario/productos).
+</Info>
+
+## Descripción general
+
+El endpoint **catálogo de productos** devuelve los productos **vendibles y activos** de tu organización, con su **existencia** en un almacén concreto y su **precio** (el precio base o el de un nivel de precios).
+
+Usa la misma **API Key** de **Configuración → Integraciones** (`alante_…`) que la [API de facturación electrónica](/api-facturacion-electronica) y la [API de tickets](/api-soporte-tickets).
+
+<Warning>
+  Es una API de **solo lectura**: no crea ni modifica productos, precios ni existencias.
+</Warning>
+
+---
+
+## Base URL
+
+| Ambiente   | URL base |
+|-----------|----------|
+| Producción | `https://alante.digital/api/external/catalog` |
+
+---
+
+## Autenticación
+
+La API Key identifica la **organización**. No envíes `organization_id`: el catálogo siempre es el de la organización dueña de la clave.
+
+### Obtener una API Key
+
+1. Inicia sesión en Alante Digital.
+2. Ve a **Configuración** → **Integraciones**.
+3. Crea una nueva API Key.
+4. Copia la clave (**solo se muestra una vez**).
+
+### Formato
+
+**Opción 1: Header (recomendado)**
+
+```http
+X-API-Key: alante_xxxxxxxxxxxxx
+```
+
+**Opción 2: Parámetro en URL**
+
+```http
+?api_key=alante_xxxxxxxxxxxxx
+```
+
+**Opción 3: Bearer**
+
+```http
+Authorization: Bearer alante_xxxxxxxxxxxxx
+```
+
+---
+
+## Listar productos
+
+**Método y ruta:** `GET /products`
+
+URL completa: `https://alante.digital/api/external/catalog/products`
+
+### Parámetros de consulta
+
+| Parámetro | Obligatorio | Descripción |
+|-----------|:-----------:|-------------|
+| `almacen` | Sí | **UUID del almacén** del que quieres la existencia. Debe pertenecer a tu organización |
+| `nivel_precio` | No | Nivel de precios (`1` a `4`) **o su nombre** (sin distinguir mayúsculas), por ejemplo `PedidosYa`. Sin este parámetro se devuelve el **precio base** del producto |
+| `per_page` | No | Productos por página: 1 a 200 (por defecto **100**) |
+| `page` | No | Número de página (por defecto 1) |
+
+<Tip>
+  El UUID del almacén lo ves en la URL al abrir el almacén en [Almacenes](/inventario/almacenes). Los **niveles de precios** (nombre y ajuste) se configuran en **Configuración → Productos**.
+</Tip>
+
+### Qué productos incluye
+
+- Solo productos marcados como **se venden** y **activos**.
+- Ordenados por nombre.
+- Los insumos no vendibles, los productos inactivos y los de otras organizaciones **nunca** aparecen.
+
+### Ejemplo
+
+```http
+GET /api/external/catalog/products?almacen=9f1c2b8e-1d4a-4c3e-8a77-2b9d0c5e6f10&nivel_precio=PedidosYa&per_page=50
+X-API-Key: alante_xxxxxxxxxxxxx
+Accept: application/json
+```
+
+### Respuesta exitosa (200)
+
+```json
+{
+  "success": true,
+  "almacen": {
+    "uuid": "9f1c2b8e-1d4a-4c3e-8a77-2b9d0c5e6f10",
+    "nombre": "Principal"
+  },
+  "nivel_precio": "PedidosYa",
+  "data": [
+    {
+      "nombre": "Jugo natural",
+      "sku": "SKU-JUGO",
+      "codigo_barras": null,
+      "existencia": 4,
+      "precio": null
+    },
+    {
+      "nombre": "Pizza musa",
+      "sku": "SKU-PIZZA",
+      "codigo_barras": "7460000000011",
+      "existencia": 7,
+      "precio": 520
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 50,
+    "total": 2
+  }
+}
+```
+
+### Campos de cada producto
+
+| Campo | Descripción |
+|-------|-------------|
+| `nombre` | Nombre del producto |
+| `sku` | Código del producto |
+| `codigo_barras` | Código de barras, o `null` si no tiene |
+| `existencia` | Disponible en el almacén pedido: **stock menos stock reservado**. Es `0` para servicios y productos que no controlan inventario |
+| `precio` | Precio según `nivel_precio` (o el precio base si no lo envías). Puede ser `null` |
+
+<Info>
+  Con un `nivel_precio`, `precio` es **`null`** cuando el producto no tiene un precio válido en ese nivel y el nivel no está calculado por porcentaje. Decide en tu integración si omites esos productos o usas el precio base.
+</Info>
+
+### Paginación
+
+La respuesta incluye `meta` con `current_page`, `last_page`, `per_page` y `total`. Recorre las páginas con `page` hasta llegar a `last_page`.
+
+```http
+GET /api/external/catalog/products?almacen=…&per_page=200&page=2
+```
+
+---
+
+## Niveles de precio
+
+En **Configuración → Productos** puedes definir hasta **4 niveles de precio** con nombre (por ejemplo «Mayoristas» o «PedidosYa»). Un nivel puede:
+
+- Tomar un **precio fijo** por producto, o
+- Calcularse como un **porcentaje** de ajuste sobre el precio base.
+
+Solo los niveles **habilitados** (con nombre) se aceptan en `nivel_precio`.
+
+---
+
+## Errores
+
+```json
+{ "success": false, "error": "VALIDATION_ERROR", "message": "…" }
+```
+
+| HTTP | `error` | Cuándo ocurre |
+|------|---------|---------------|
+| 401 | `UNAUTHORIZED` | API Key ausente, inválida, inactiva o expirada |
+| 404 | `WAREHOUSE_NOT_FOUND` | El `almacen` no existe o no pertenece a tu organización |
+| 422 | `VALIDATION_ERROR` | Falta `almacen`, el nivel de precios no está habilitado o no existe un nivel con ese nombre |
+
+---
+
+## Buenas prácticas
+
+- Sincroniza con `per_page=200` para reducir llamadas.
+- Usa el `sku` como identificador estable en tu sistema.
+- Consulta un almacén por llamada: si vendes desde varios, repite la consulta con cada UUID.
+- No expongas la API Key en aplicaciones móviles ni en código de navegador.
+
+## Soporte
+
+¿Necesitas ayuda con la integración? WhatsApp **829-734-7101** o **info@alantedigital.com**.

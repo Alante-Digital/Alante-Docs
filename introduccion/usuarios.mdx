@@ -37,6 +37,50 @@ Puedes limitar pantallas sensibles (nómina, bancos, fiscal, anular ventas) a ro
 - **Cancelar** una invitación pendiente
 - Editar el rol de un usuario activo cuando cambien sus responsabilidades
 
+## Usuarios activos e inactivos
+
+La pantalla **Configuración → Usuarios** separa a las personas en dos pestañas:
+
+| Pestaña | Quiénes aparecen |
+| --- | --- |
+| **Activos** | Usuarios que aceptaron la invitación y están activos en la organización |
+| **Inactivos** | Usuarios desactivados o suspendidos: ya no pueden operar en esta organización |
+
+Cada fila muestra el estado **Activo** o **Inactivo**. Desactivar a alguien no borra sus registros históricos (ventas, auditoría, comentarios).
+
+## Permisos granulares del POS
+
+Además de los permisos generales del POS (acceder, ver, crear venta, ver y cerrar sesiones, facturar a crédito, autorizar cortesías y desembolsos), puedes controlar con detalle qué hace cada cajero. En **Roles y Permisos**, módulo **Punto de venta**, encuentras:
+
+| Permiso | Qué controla |
+| --- | --- |
+| **Agregar o quitar productos en POS** | Sin él, el cajero solo puede cobrar una orden en hold idéntica |
+| **Modificar cantidades en POS** | Sin él, la cantidad tiene que coincidir con la orden en hold |
+| **Cambiar cliente en POS** | Cambiar el cliente de una orden en hold al cobrarla |
+| **Cambiar vendedor en POS** | Cambiar el vendedor de una orden en hold al cobrarla |
+| **Guardar o anular órdenes en hold** | Poner una venta en hold y anular una orden en hold |
+| **Cobrar con cheque / transferencia / tarjeta / saldo a favor** | Un permiso por cada método de pago |
+| **Aplicar pagos a facturas a crédito en POS** | Cobrar facturas a crédito desde el POS |
+| **Autorizar cortesías** | Aplicar cortesías sin necesitar [código OTP](/introduccion/codigo-otp) de un supervisor |
+| **Autorizar desembolsos POS** | Registrar o anular desembolsos y transferencias de efectivo sin OTP |
+
+<Tip>
+  Un rol de **cajero de solo cobro** puede tener únicamente: crear venta, cobrar con efectivo y tarjeta, y sin permisos de agregar productos ni cambiar cantidades. Así solo cobra las órdenes que otra persona dejó en hold.
+</Tip>
+
+## Sucursales (branding) y alcance de cada usuario
+
+En **Configuración → Branding** cada marca funciona como una **sucursal**. Al editar una sucursal puedes asignarle **Almacenes** y **Personas**:
+
+- Quien está asignado a una sucursal **solo ve los almacenes de esa sucursal** (y los que no pertenecen a ninguna), y únicamente los documentos de sus sucursales: facturas, cotizaciones, compras, gastos y sesiones de caja del POS.
+- Una persona puede estar en **más de una** sucursal: verá la unión de todas.
+- Quien **no está en ninguna** sigue viendo **todas** las sucursales.
+- Un almacén solo puede pertenecer a una sucursal.
+
+<Warning>
+  Asignar a alguien a una sucursal **le quita visibilidad** sobre las demás. Si un gerente debe ver todo, déjalo sin sucursal asignada.
+</Warning>
+
 ## Ejemplo de roles
 
 | Rol | Permisos típicos |

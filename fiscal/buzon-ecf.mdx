@@ -1,0 +1,115 @@
+---
+title: Buzón e-CF
+description: 'Cola de comprobantes electrónicos recibidos: revisar, aprobar, rechazar y registrar como compra o gasto'
+icon: 'inbox'
+---
+
+El **Buzón e-CF** es la bandeja donde llegan los **comprobantes fiscales electrónicos que tus suplidores te emiten**. Desde aquí decides qué aceptar, qué rechazar y cuáles convertir en una **compra** o un **gasto**.
+
+Ruta: **Fiscal → Buzón e-CF** (también accesible desde Compras y Gastos → Buzón e-CF, es la misma cola).
+
+<Info>
+  **Buzón e-CF** vs **Comprobantes recibidos**: el Buzón es la cola de trabajo (pendientes, aprobados, rechazados). [Comprobantes recibidos](/fiscal/comprobantes-recibidos) es el archivo de los e-CF que **ya están registrados** como compra o gasto.
+</Info>
+
+## Permisos
+
+| Acción | Permiso |
+| --- | --- |
+| Ver el buzón y el detalle | Ver documentos fiscales (`fiscal.documents.view`) |
+| Aprobar y rechazar | El mismo permiso, desde Fiscal |
+| Crear compra o gasto desde un e-CF | Crear compras (`purchases.create`) o gastos (`expenses.create`) |
+
+<Note>
+  Registrar un e-CF como **compra o gasto** requiere que tu plan incluya **Compras y Gastos** (plan Superior o superior). Sin él, el botón te lleva a contactar a Alante.
+</Note>
+
+## Cómo llegan los comprobantes
+
+Cuando un suplidor emite un e-CF a tu RNC, la DGII lo entrega a Alante y aparece en el buzón de tu organización con estado **Pendiente**, junto con su e-NCF, emisor, RNC, tipo, monto y fecha de emisión.
+
+## Estados
+
+| Estado | Significado |
+| --- | --- |
+| **Pendiente** | Recién recibido; falta tu decisión |
+| **Aprobado** | Aceptado; puede convertirse en compra o gasto |
+| **Rechazado** | Rechazado con motivo; se informa a la DGII |
+
+Además, cada comprobante muestra su **registro**:
+
+| Registro | Significado |
+| --- | --- |
+| **Aún no** | Pendiente de aprobación |
+| **Sin registrar** | Aprobado pero todavía sin compra ni gasto |
+| **En compra** / **En gasto** | Ya está ligado a una compra o gasto (con enlace al documento) |
+
+<Warning>
+  Un comprobante **Pendiente** se **aprueba solo a los 7 días** de haber llegado al buzón. El tablero avisa cuántos se aprobarán en 2 días o menos, y cada fila muestra los días que le quedan. Revisa el buzón con frecuencia.
+</Warning>
+
+## Pantalla principal
+
+La parte superior tiene tarjetas que filtran con un clic:
+
+- **Pendientes de aprobación**
+- **Aprobados sin registrar** (listos para compra o gasto)
+- **Ya registrados**
+- **Recibidos este mes**
+
+Y una barra de búsqueda y filtros:
+
+| Filtro | Opciones |
+| --- | --- |
+| **Buscar** | Por e-NCF, RNC o nombre del emisor |
+| **Estado** | Pendientes, Aprobados, Rechazados, Todos |
+| **Tipo** | Tipo de e-CF (E31, E32, E41…) |
+| **Registro** | Cualquiera, Sin registrar, En compra, En gasto |
+| **Fecha** | Emisión o recepción, con rango de fechas |
+| **Orden** | Emisión, recepción, próximos a aprobarse, monto |
+
+Por defecto se abre en **Pendientes**.
+
+## Aprobar un comprobante
+
+<Steps>
+  <Step title="Abre el comprobante">
+    En la fila, abre **Acciones → Ver detalle** para revisar emisor, montos, ITBIS y líneas.
+  </Step>
+  <Step title="Aprobar">
+    Si es correcto, usa **Acciones → Aprobar** y confirma. El comprobante pasa a **Aprobado**.
+  </Step>
+  <Step title="Registrar">
+    Con el comprobante aprobado y **Sin registrar**, usa **Acciones → Crear gasto** o **Crear compra** para llevarlo a [Gastos](/compras-y-gastos/gastos) o [Compras](/compras-y-gastos/compras).
+  </Step>
+</Steps>
+
+<Tip>
+  Si ya habías registrado manualmente esa compra o gasto con el mismo comprobante, el sistema lo **vincula automáticamente** y verás **En compra** o **En gasto**.
+</Tip>
+
+## Rechazar un comprobante
+
+Usa **Acciones → Rechazar** solo sobre comprobantes **Pendientes**.
+
+1. Escribe el **motivo del rechazo** (obligatorio, máximo 500 caracteres).
+2. Confirma.
+
+Alante genera y firma con el certificado de tu organización el mensaje de **aprobación comercial** con estado *rechazado* y lo envía a la **DGII**. El comprobante queda **Rechazado**, con el motivo visible en la lista.
+
+<Warning>
+  Rechazar requiere que tu organización tenga el **certificado digital** de e-CF configurado y operativo. Ver [Facturación electrónica](/introduccion/facturacion-electronica). El rechazo es **definitivo** desde la interfaz.
+</Warning>
+
+## Recomendaciones
+
+- Revisa los pendientes al menos una vez por semana, antes del plazo de 7 días.
+- Rechaza con un motivo claro (monto, producto o datos incorrectos) para facilitar la corrección con el suplidor.
+- Cruza **Aprobados sin registrar** con tus compras y gastos al cierre de mes para que los reportes [606](/fiscal/reporte-dgii-606) estén completos.
+
+## Relacionado
+
+- [Comprobantes recibidos](/fiscal/comprobantes-recibidos)
+- [Documentos fiscales](/fiscal/documentos-fiscales)
+- [Compras](/compras-y-gastos/compras)
+- [Gastos](/compras-y-gastos/gastos)
